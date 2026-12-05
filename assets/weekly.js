@@ -1,34 +1,34 @@
 // Saturday auto-drops. Merged on top of the Google Sheet content.
 // quiz: [deckId, question, correctAnswer, [wrong answers], explanation]
-// Saturday drop 2026-11-28
+// Saturday drop 2026-12-05
 export const WEEKLY = {
   quiz: [
-    ["econ", "The price of a replica soccer shirt rises by 10% and quantity demanded falls by 5%. What is the price elasticity of demand?", "−0.5 (price inelastic)", ["−2 (price elastic)", "−5 (price elastic)", "+0.5 (a Giffen good)"], "PED = %ΔQd ÷ %ΔP = −5 ÷ 10 = −0.5. Because |PED| < 1, demand is inelastic and the club's revenue from shirts rises."],
-    ["econ", "Which pair of characteristics defines a public good, such as a lighthouse or street lighting?", "Non-excludable and non-rivalrous", ["Excludable and rivalrous", "Rivalrous but non-excludable", "Only ever provided by private firms"], "Nobody can be stopped from using it and one person's use doesn't reduce anyone else's, so free riders mean the market under-provides it."],
-    ["psych", "In Milgram's 1963 obedience study, roughly what percentage of participants went all the way to the maximum 450-volt shock?", "65%", ["0%", "5%", "100%"], "26 of 40 participants (65%) obeyed to the end, far more than psychiatrists had predicted beforehand."],
-    ["psych", "Which research method allows a psychologist to establish cause and effect?", "An experiment that manipulates an independent variable", ["A correlational study", "A case study of one person", "An unstructured interview"], "Only by changing the IV while controlling other variables can you conclude that the IV caused the change in the DV."],
-    ["bio", "A basketball player's heart rate rises during a fast break. Which part of the brain controls heart rate?", "The medulla oblongata", ["The cerebellum", "The hippocampus", "The occipital lobe"], "The cardiovascular centre in the medulla speeds the heart up via sympathetic nerves and slows it via the vagus nerve."],
-    ["bio", "What does the sodium-potassium pump do in a resting neuron?", "Uses ATP to pump 3 Na⁺ out and 2 K⁺ in", ["Lets 3 K⁺ out and 2 Na⁺ in without ATP", "Releases neurotransmitter into the synapse", "Moves glucose into the axon"], "This active transport helps keep the resting potential at about −70 mV, with the inside negative."],
-    ["sport", "In basketball, a player is fouled while making a three-point shot. What is the maximum number of points they can score on that play?", "4", ["3", "5", "6"], "The made three counts, and they get one free throw: the famous 'four-point play'."],
-    ["sport", "If a soccer World Cup knockout match is level after 90 minutes, how much extra time is played before penalties?", "Two halves of 15 minutes", ["Two halves of 45 minutes", "One 10-minute golden-goal period", "None, it goes straight to penalties"], "30 minutes of extra time, then a penalty shootout if it's still level. Golden goals were scrapped in 2004."],
-    ["f1", "Which flag tells an F1 driver that a faster car is about to lap them and they must let it pass?", "The blue flag", ["The chequered flag", "The red flag", "The black flag"], "Ignoring blue flags earns a penalty. Red stops the session and black disqualifies a driver."],
-    ["f1", "Modern F1 hybrid power units are built around which type of combustion engine?", "A 1.6-litre turbocharged V6", ["A 3.0-litre V10", "A 2.4-litre V8", "A 4.0-litre V12"], "F1 switched from 2.4-litre V8s to 1.6-litre turbo V6 hybrids in 2014, and the V6 has stayed since."],
-    ["chess", "With best defence, what can a king and two knights achieve against a lone king?", "They cannot force checkmate", ["They mate in under 10 moves", "They always win", "They mate only if the bare king starts in a corner"], "Mate positions exist, but the defender can always avoid them. Two knights only win if the opponent blunders."],
-    ["chess", "Under FIDE rules, a player's clock runs out, but their opponent has only a lone king. What is the result?", "A draw", ["The opponent wins", "The game is replayed", "Both players lose"], "If the opponent has no possible way to checkmate by any series of legal moves, running out of time is a draw."]
+    ["econ", "If the marginal propensity to consume is 0.8, what is the value of the Keynesian multiplier?", "5", ["0.8", "1.25", "8"], "Multiplier = 1 ÷ (1 − MPC) = 1 ÷ 0.2 = 5. Each $1 of new spending generates $5 of national income as it is re-spent."],
+    ["econ", "A central bank sells government bonds on the open market. What is the most likely short-run effect?", "The money supply falls and interest rates rise", ["The money supply rises and interest rates fall", "Government spending automatically rises", "The exchange rate becomes permanently fixed"], "Buyers pay the central bank for the bonds, draining money from the banking system. This is contractionary monetary policy."],
+    ["psych", "Which brain structure is most closely associated with processing fear and emotional memories?", "The amygdala", ["The cerebellum", "The occipital lobe", "The spinal cord"], "The amygdala flags threats and helps strengthen emotional memories, which is why frightening events are often remembered vividly."],
+    ["psych", "In Bartlett's 1932 'War of the Ghosts' study, how did participants change the unfamiliar story when they recalled it?", "They shortened it and made it fit their own cultural expectations", ["They recalled it word for word", "They made it longer and added more unfamiliar details", "They could not recall any of it after one minute"], "Bartlett's evidence for schema theory: memory is reconstructive, so we reshape what we recall to match what we already know."],
+    ["bio", "In which phase of mitosis are sister chromatids pulled apart to opposite poles of the cell?", "Anaphase", ["Prophase", "Metaphase", "Interphase"], "Spindle microtubules shorten and separate the chromatids in anaphase. In metaphase they only line up at the equator."],
+    ["bio", "Why does a soccer player's breathing rate rise during a match?", "Rising CO₂ in the blood lowers its pH, which chemoreceptors detect", ["Falling CO₂ in the blood raises its pH", "The lungs start producing extra oxygen", "Haemoglobin stops binding oxygen completely"], "Chemoreceptors in the aorta, carotid arteries and medulla sense the lower pH and signal the breathing muscles to work faster and deeper."],
+    ["sport", "How long is the shot clock in the NBA?", "24 seconds", ["30 seconds", "45 seconds", "60 seconds"], "Introduced in 1954 to stop teams stalling, the 24-second clock made the game faster and higher scoring."],
+    ["sport", "In soccer, the attacking team last touches the ball before it crosses the goal line outside the goal. What restart is awarded?", "A goal kick", ["A corner kick", "A throw-in", "A penalty kick"], "If the defending team had touched it last, it would be a corner. Throw-ins are only for the touchlines."],
+    ["f1", "Under the current F1 points system, how many points does the driver finishing 10th in a Grand Prix score?", "1", ["0", "2", "5"], "Points go 25-18-15-12-10-8-6-4-2-1 for the top ten. The bonus point for fastest lap was dropped from 2025."],
+    ["f1", "Which tyre does an F1 team fit when there is heavy rain and standing water on the track?", "Full wet tyres (blue sidewall)", ["Soft slicks", "Medium slicks", "Hard slicks"], "Full wets have deep grooves that clear water to prevent aquaplaning. Slicks have no grooves at all."],
+    ["chess", "In chess notation, what does the move 'O-O-O' mean?", "Castling queenside", ["Castling kingside", "Offering a draw", "Checkmate"], "O-O is kingside castling and O-O-O is queenside: the extra O shows the rook travels one square further."],
+    ["chess", "White gives up a rook and a bishop to win Black's queen. On the standard 9-5-3-3-1 scale, who gains material and by how much?", "White, by 1 point", ["Black, by 1 point", "Neither: it's equal", "White, by 4 points"], "White gives 5 + 3 = 8 points and receives 9, a net gain of 1. Piece activity can still matter more than the count."]
   ],
   puzzles: [
-    { name: "Smothered Sacrifice", fen: "r6k/6pp/7N/8/2Q5/8/6PP/6K1 w - - 0 1", n: 2, hint: "Make the rook block its own king's last escape square." },
-    { name: "Criss-Cross Bishops", fen: "2kr4/p2p1ppp/8/8/5B2/3B4/5PPP/6K1 w - - 0 1", n: 1, hint: "One bishop already guards b8 and c7. Send the other to the long edge." }
+    { name: "Anastasia's Mate", fen: "8/4N1pk/8/8/8/R7/8/1K6 w - - 0 1", n: 1, hint: "The knight already guards g6 and g8. Use the open file." },
+    { name: "Opera House Finale", fen: "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 1", n: 2, hint: "Morphy, 1858: give away the queen to drag the knight off the d-file." }
   ],
   links: [
-    [ ["Soccer ___ kick", ["FREE", "GOAL", "CORNER", "PENALTY"]],
-      ["Types of unemployment", ["STRUCTURAL", "CYCLICAL", "FRICTIONAL", "SEASONAL"]],
-      ["F1 tyre compounds", ["SOFT", "MEDIUM", "HARD", "INTER"]],
-      ["Chess tactics", ["FORK", "PIN", "SKEWER", "DEFLECTION"]] ]
+    [ ["F1 flags", ["BLUE", "YELLOW", "CHEQUERED", "BLACK"]],
+      ["___ market", ["BULL", "BEAR", "LABOUR", "STOCK"]],
+      ["Chessboard geometry", ["FILE", "RANK", "DIAGONAL", "SQUARE"]],
+      ["Basketball violations", ["TRAVEL", "CARRY", "BACKCOURT", "GOALTENDING"]] ]
   ],
   oracle: [
-    "Retrieval practice beats re-reading: close the book and write down everything you remember, then check. The effort of recalling is what makes the memory stick.",
-    "Before every chess move, scan checks, captures and threats for both sides. Most blunders happen because you didn't ask what your opponent's best reply is.",
-    "The Oracle runs a 70-billion-parameter language model. It writes one token at a time: the text so far becomes vectors, passes through layers of matrix multiplications, and comes out as a probability for every possible next token. It never looks facts up, so a fluent answer can still be wrong. Check it."
+    "Interleave your revision: mix problem types (an econ diagram, then a bio question, then econ again). It feels harder than doing one topic in a block, but you remember more weeks later.",
+    "Knights on the rim are dim: a knight in the corner controls just 2 squares, but in the centre it controls 8.",
+    "When the Oracle picks its next token, softmax turns raw scores z into probabilities: p = e^(z/T) ÷ Σ e^(z/T). As the temperature T shrinks towards 0 it almost always picks the top token; a higher T flattens the odds, so answers get more varied but less reliable."
   ]
 };
