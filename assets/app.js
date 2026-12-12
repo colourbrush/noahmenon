@@ -1,8 +1,8 @@
 import { Chess, validateFen } from "../vendor/chess.js?v=1";
-import { DECKS, LINKS, PUZZLES, ORACLE, UPDATED } from "./data.js?v=1797071392";
-import { loadSheet, SHEET } from "./sheet.js?v=1797071392";
+import { DECKS, LINKS, PUZZLES, ORACLE, UPDATED } from "./data.js?v=1797072077";
+import { loadSheet, SHEET } from "./sheet.js?v=1797072077";
 import { labView } from "./lab.js?v=1795457417";
-import { WEEKLY } from "./weekly.js?v=1797071392";
+import { WEEKLY } from "./weekly.js?v=1797072077";
 
 /* ---------- utils ---------- */
 const $ = (s, el = document) => el.querySelector(s);

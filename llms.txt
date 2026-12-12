@@ -8,8 +8,8 @@
 - Club Deck: builds chess-club puzzle presentations and exports them to PowerPoint in one click.
 - Link-4: a daily word-connection grid (four groups of four).
 - AI Lab: short interactive missions explaining AI and rating maths (such as the Elo formula) with sliders and charts, no code.
-- Real-World Problems: one news-based maths, economics, psychology or probability problem each Saturday; solutions follow a week later. https://noahmenon.com/problems/
+- The Saturday Problem: one news-based maths, economics, psychology or probability problem each Saturday; solutions follow a week later. https://noahmenon.com/problems/
 
 ## Links
 - Home: https://noahmenon.com/
-- Real-World Problems archive: https://noahmenon.com/problems/
+- The Saturday Problem archive: https://noahmenon.com/problems/

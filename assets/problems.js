@@ -1,4 +1,4 @@
-// Real-World Problems pages: the station's dot field, Tokyo clock and scroll reveals, without the full app.
+// The Saturday Problem pages: the station's dot field, Tokyo clock and scroll reveals, without the full app.
 (function bg() {
   const c = document.getElementById("bg"); if (!c) return;
   const x = c.getContext("2d"), dpr = Math.min(2, devicePixelRatio || 1); let W, H, t = 0, mx = -1e4, my = -1e4;
