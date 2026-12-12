@@ -1,34 +1,34 @@
 // Saturday auto-drops. Merged on top of the Google Sheet content.
 // quiz: [deckId, question, correctAnswer, [wrong answers], explanation]
-// Saturday drop 2026-12-05
+// Saturday drop 2026-12-12
 export const WEEKLY = {
   quiz: [
-    ["econ", "If the marginal propensity to consume is 0.8, what is the value of the Keynesian multiplier?", "5", ["0.8", "1.25", "8"], "Multiplier = 1 ÷ (1 − MPC) = 1 ÷ 0.2 = 5. Each $1 of new spending generates $5 of national income as it is re-spent."],
-    ["econ", "A central bank sells government bonds on the open market. What is the most likely short-run effect?", "The money supply falls and interest rates rise", ["The money supply rises and interest rates fall", "Government spending automatically rises", "The exchange rate becomes permanently fixed"], "Buyers pay the central bank for the bonds, draining money from the banking system. This is contractionary monetary policy."],
-    ["psych", "Which brain structure is most closely associated with processing fear and emotional memories?", "The amygdala", ["The cerebellum", "The occipital lobe", "The spinal cord"], "The amygdala flags threats and helps strengthen emotional memories, which is why frightening events are often remembered vividly."],
-    ["psych", "In Bartlett's 1932 'War of the Ghosts' study, how did participants change the unfamiliar story when they recalled it?", "They shortened it and made it fit their own cultural expectations", ["They recalled it word for word", "They made it longer and added more unfamiliar details", "They could not recall any of it after one minute"], "Bartlett's evidence for schema theory: memory is reconstructive, so we reshape what we recall to match what we already know."],
-    ["bio", "In which phase of mitosis are sister chromatids pulled apart to opposite poles of the cell?", "Anaphase", ["Prophase", "Metaphase", "Interphase"], "Spindle microtubules shorten and separate the chromatids in anaphase. In metaphase they only line up at the equator."],
-    ["bio", "Why does a soccer player's breathing rate rise during a match?", "Rising CO₂ in the blood lowers its pH, which chemoreceptors detect", ["Falling CO₂ in the blood raises its pH", "The lungs start producing extra oxygen", "Haemoglobin stops binding oxygen completely"], "Chemoreceptors in the aorta, carotid arteries and medulla sense the lower pH and signal the breathing muscles to work faster and deeper."],
-    ["sport", "How long is the shot clock in the NBA?", "24 seconds", ["30 seconds", "45 seconds", "60 seconds"], "Introduced in 1954 to stop teams stalling, the 24-second clock made the game faster and higher scoring."],
-    ["sport", "In soccer, the attacking team last touches the ball before it crosses the goal line outside the goal. What restart is awarded?", "A goal kick", ["A corner kick", "A throw-in", "A penalty kick"], "If the defending team had touched it last, it would be a corner. Throw-ins are only for the touchlines."],
-    ["f1", "Under the current F1 points system, how many points does the driver finishing 10th in a Grand Prix score?", "1", ["0", "2", "5"], "Points go 25-18-15-12-10-8-6-4-2-1 for the top ten. The bonus point for fastest lap was dropped from 2025."],
-    ["f1", "Which tyre does an F1 team fit when there is heavy rain and standing water on the track?", "Full wet tyres (blue sidewall)", ["Soft slicks", "Medium slicks", "Hard slicks"], "Full wets have deep grooves that clear water to prevent aquaplaning. Slicks have no grooves at all."],
-    ["chess", "In chess notation, what does the move 'O-O-O' mean?", "Castling queenside", ["Castling kingside", "Offering a draw", "Checkmate"], "O-O is kingside castling and O-O-O is queenside: the extra O shows the rook travels one square further."],
-    ["chess", "White gives up a rook and a bishop to win Black's queen. On the standard 9-5-3-3-1 scale, who gains material and by how much?", "White, by 1 point", ["Black, by 1 point", "Neither: it's equal", "White, by 4 points"], "White gives 5 + 3 = 8 points and receives 9, a net gain of 1. Piece activity can still matter more than the count."]
+    ["econ", "A country's nominal GDP grows by 7% in a year while the inflation rate is 3%. What is the approximate growth rate of real GDP?", "4%", ["10%", "21%", "7%"], "Real growth ≈ nominal growth − inflation = 7% − 3% = 4%. Real GDP strips out price rises to show the change in actual output."],
+    ["econ", "The government places a specific (per-unit) tax on producers of energy drinks. What happens to the supply curve?", "It shifts vertically upwards by the amount of the tax", ["It shifts vertically downwards by the amount of the tax", "The demand curve shifts right instead", "It becomes perfectly inelastic"], "Each unit now costs producers the tax extra, so they need a higher price to supply any quantity. A subsidy does the opposite."],
+    ["psych", "A fan says a striker missed a penalty 'because he's a choker', ignoring the wet pitch and the crowd noise. Which bias is this?", "The fundamental attribution error", ["The serial position effect", "The placebo effect", "Proactive interference"], "We overestimate personality (dispositional) causes and underestimate situational ones when explaining other people's behaviour."],
+    ["psych", "Peterson & Peterson (1959) stopped participants rehearsing by having them count backwards. Roughly how long did information last in short-term memory?", "About 18–30 seconds", ["About half a second", "About 24 hours", "Indefinitely"], "Recall of trigrams fell to around 10% after 18 seconds, supporting the idea that STM has a short duration without rehearsal."],
+    ["bio", "Which blood vessels carry blood away from the heart at high pressure?", "Arteries", ["Veins", "Capillaries", "Lymph vessels"], "Arteries have thick walls of muscle and elastic fibres to withstand and maintain high pressure. Veins return blood at low pressure, helped by valves."],
+    ["bio", "What does ATP synthase do in the mitochondria of a sprinter's muscle cells?", "It uses protons flowing down their concentration gradient to make ATP", ["It pumps glucose into the mitochondrion", "It splits water to release oxygen", "It copies mitochondrial DNA"], "This is chemiosmosis: the electron transport chain pumps protons into the intermembrane space, and their flow back through ATP synthase drives ADP + Pi → ATP."],
+    ["sport", "How long is each quarter of an NBA game?", "12 minutes", ["5 minutes", "20 minutes", "30 minutes"], "Four 12-minute quarters make 48 minutes of game time. FIBA international games use 10-minute quarters."],
+    ["sport", "In soccer, a player receives a second yellow card in the same match. What happens?", "They are sent off (shown a red card) and cannot be replaced", ["Nothing happens until a third yellow card", "They spend 10 minutes in a sin bin", "Their team automatically concedes a penalty"], "Two cautions in one match equal a sending-off, so the team plays the rest of the game with one player fewer."],
+    ["f1", "In a dry F1 race, how many different dry-weather tyre compounds must each driver use?", "At least two", ["Exactly one", "All five", "None: the rule only applies in qualifying"], "The rule forces at least one pit stop and creates strategy choices. It does not apply if intermediate or wet tyres are used in the race."],
+    ["f1", "What does a red flag mean during an F1 session?", "The session is stopped and cars must return slowly to the pit lane", ["There is one lap to go", "A faster car is about to lap you", "The leader has won the race"], "Red flags are shown after a big crash, dangerous weather or a blocked track. The session can resume once it is safe."],
+    ["chess", "In a king-and-pawn endgame, two kings stand on the same file with one square between them. What is this called, and who benefits?", "The opposition; the side NOT to move has it", ["Zugzwang; the side to move always wins", "Stalemate; the game is drawn", "Castling rights; the side with more pawns"], "The side to move must give way, letting the other king advance. Winning the opposition often decides whether a pawn promotes."],
+    ["chess", "A pawn reaches the opponent's back rank. What can it be promoted to?", "A queen, rook, bishop or knight of the same colour", ["Only a queen", "Any piece, including a second king", "Nothing: it stays a pawn"], "You can choose any piece except a king. Choosing something other than a queen is called underpromotion, often used to avoid stalemate."]
   ],
   puzzles: [
-    { name: "Anastasia's Mate", fen: "8/4N1pk/8/8/8/R7/8/1K6 w - - 0 1", n: 1, hint: "The knight already guards g6 and g8. Use the open file." },
-    { name: "Opera House Finale", fen: "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 1", n: 2, hint: "Morphy, 1858: give away the queen to drag the knight off the d-file." }
+    { name: "Epaulette Mate", fen: "3rkr2/pp4pp/8/8/8/1Q6/PP4PP/6K1 w - - 0 1", n: 1, hint: "The black rooks sit on the king's shoulders like epaulettes. Find the diagonal." },
+    { name: "Damiano's Mate", fen: "4r1k1/ppq1bp2/6P1/7Q/8/8/PP3P2/6K1 w - - 0 1", n: 2, hint: "The g6 pawn is your queen's bodyguard. Check first, then follow the king." }
   ],
   links: [
-    [ ["F1 flags", ["BLUE", "YELLOW", "CHEQUERED", "BLACK"]],
-      ["___ market", ["BULL", "BEAR", "LABOUR", "STOCK"]],
-      ["Chessboard geometry", ["FILE", "RANK", "DIAGONAL", "SQUARE"]],
-      ["Basketball violations", ["TRAVEL", "CARRY", "BACKCOURT", "GOALTENDING"]] ]
+    [ ["Economics curves", ["LORENZ", "PHILLIPS", "LAFFER", "ENGEL"]],
+      ["Famous F1 circuits", ["MONZA", "SUZUKA", "SPA", "IMOLA"]],
+      ["Hormones", ["INSULIN", "GLUCAGON", "ADRENALINE", "MELATONIN"]],
+      ["Endgame terms", ["OPPOSITION", "ZUGZWANG", "TRIANGULATION", "PROMOTION"]] ]
   ],
   oracle: [
-    "Interleave your revision: mix problem types (an econ diagram, then a bio question, then econ again). It feels harder than doing one topic in a block, but you remember more weeks later.",
-    "Knights on the rim are dim: a knight in the corner controls just 2 squares, but in the centre it controls 8.",
-    "When the Oracle picks its next token, softmax turns raw scores z into probabilities: p = e^(z/T) ÷ Σ e^(z/T). As the temperature T shrinks towards 0 it almost always picks the top token; a higher T flattens the odds, so answers get more varied but less reliable."
+    "Test yourself instead of rereading: close your notes, write everything you remember, then check what you missed. Spacing these sessions out (next day, a few days later, a week later) makes the memory stick far longer.",
+    "Before every move, do a blunder check: list all of your opponent's checks, captures and threats. Most club games are lost to a one-move threat nobody looked for.",
+    "Inside the Oracle, each token becomes a vector. Attention scores how relevant every earlier token is with a dot product q·k, divides by √d so big vectors don't swamp the softmax, turns the scores into weights that sum to 1, then takes a weighted average of the tokens' value vectors. Stack dozens of these layers and you get a language model."
   ]
 };
