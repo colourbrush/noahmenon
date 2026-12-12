@@ -3,3 +3,4 @@
 V=$(date +%s); cd "$(dirname "$0")"
 sed -i -E "s#(assets/(style.css|app.js))\?v=[0-9]+#\1?v=$V#g" index.html
 sed -i -E "s#(\./(data|sheet|weekly)\.js)\?v=[0-9]+#\1?v=$V#g" assets/app.js
+find problems -name index.html -exec sed -i -E "s#(/assets/(style|problems)\.(css|js))\?v=[0-9]+#\1?v=$V#g" {} +

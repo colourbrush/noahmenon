@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Gray Christmas Problem · Real-World Problems, Week 1 | noahmenon.com</title>
+<meta name="description" content="Week 1 of Real-World Problems: Christmas cake, fried chicken and wages in Japan, December 2026. Five questions on percentages, real wages, psychology and probability. Solution next week.">
+<link rel="canonical" href="https://noahmenon.com/problems/week-01/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://noahmenon.com/problems/week-01/">
+<meta property="og:title" content="The Gray Christmas Problem · Real-World Problems, Week 1">
+<meta property="og:description" content="Japan's Christmas cake costs more, wages are rising, and families are spending less. Five questions, one hint, solution next week.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The Gray Christmas Problem","url":"https://noahmenon.com/problems/week-01/","datePublished":"2026-12-12","learningResourceType":"Problem set","educationalLevel":"Upper secondary (IB Diploma)","teaches":["Percentage change","Compound growth","Real versus nominal wages","Behavioural economics","Probability"],"isAccessibleForFree":true,"inLanguage":"en","isPartOf":{"@type":"CreativeWorkSeries","name":"Real-World Problems","url":"https://noahmenon.com/problems/"},"publisher":{"@type":"Organization","name":"Urban Hashi"}}</script>
+<meta name="theme-color" content="#03050a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0b'/%3E%3Cpolygon points='16,3 28,10 28,22 16,29 4,22 4,10' fill='none' stroke='%23c8ff4d' stroke-width='2'/%3E%3Cpath d='M11 21V11l10 10V11' fill='none' stroke='%23ecebe6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=1797071392">
+<link rel="stylesheet" href="/assets/problems.css?v=1797071392">
+</head>
+<body>
+<canvas id="bg"></canvas><div class="scan"></div><div class="vignette"></div>
+<header>
+  <a class="logo" href="/#/"><svg viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 29,9.5 29,22.5 16,30 3,22.5 3,9.5" fill="none" stroke="#c8ff4d" stroke-width="2"/><path d="M11 22V10l10 12V10" fill="none" stroke="#ecebe6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="s">noah</span><span class="p">//SIGNAL</span></a>
+  <nav>
+    <a href="/#/">Hub</a>
+    <a href="/#/arcade">Quiz Arcade</a>
+    <a href="/#/links">Link-4</a>
+    <a href="/#/chess">Chess Lab</a>
+    <a href="/#/present">Club Deck</a>
+    <a href="/#/lab">AI Lab</a>
+    <a href="/#/signal">Signal</a>
+    <a href="/problems/" class="on">Problems</a>
+  </nav>
+  <div class="hud">TOKYO <b id="clock">--:--:--</b><br>UPLINK <b>STABLE</b></div>
+</header>
+<main>
+<article class="rwp view">
+  <div class="crumbs"><a href="/problems/">Real-World Problems</a><span>/</span><span>Week 01</span><span>·</span><time datetime="2026-12-12">12 Dec 2026</time></div>
+  <h1 class="title">The Gray Christmas Problem</h1>
+  <p class="lede">In Japan, Christmas means strawberry shortcake and a bucket of fried chicken. This year both cost more, pay is finally beating prices, and families are still cutting back. Five questions, about 10 minutes.</p>
+  <div class="tags"><span>Percentages</span><span>Economics</span><span>Psychology</span><span>Probability</span></div>
+
+  <section class="panel reveal">
+    <div class="kicker">The setup · verified facts</div>
+    <h2>What the news says</h2>
+    <ul class="facts">
+      <li>The average Christmas cake in Japan (about 15&nbsp;cm across) costs <span class="num">¥4,857</span> before tax this year, according to research firm Teikoku Databank. That is <b>about ¥1,000 more</b> than five years ago, and strawberries alone are up roughly 10% on last year.<a class="src" href="#s1">[1]</a></li>
+      <li>KFC Japan's Party Barrel costs <span class="num">¥5,990</span> for Christmas 2026, or <span class="num">¥5,490</span> with the early-booking discount that ends on 13 December.<a class="src" href="#s4">[4]</a> Its regular price for Christmas 2025 was <span class="num">¥5,490</span>.<a class="src" href="#s5">[5]</a></li>
+      <li>Lawson's 15&nbsp;cm strawberry shortcake costs <span class="num">¥5,500</span> this year<a class="src" href="#s2">[2]</a>, up from <span class="num">¥4,990</span> in 2025.<a class="src" href="#s3">[3]</a> Lawson also sells a plain 15&nbsp;cm shortcake with no strawberries for <span class="num">¥2,600</span>.<a class="src" href="#s2">[2]</a></li>
+      <li>Supermarket chain Aeon sells a smaller (about 12&nbsp;cm), undecorated frozen cake for <span class="num">¥842</span>. Add your own cream and frozen fruit and the total comes to roughly ¥1,000–2,000.<a class="src" href="#s1">[1]</a></li>
+      <li>In October, average nominal pay rose <span class="num">3.6%</span> on a year earlier and real (inflation-adjusted) pay rose <span class="num">0.9%</span>: the 10th monthly rise in a row.<a class="src" href="#s6">[6]</a><a class="src" href="#s7">[7]</a></li>
+      <li>Household spending fell <span class="num">1.4%</span> in real terms on a year earlier in October: the 11th monthly fall in a row.<a class="src" href="#s8">[8]</a></li>
+      <li>In a Reuters poll taken 1–9 December, <b>all 70 economists</b> surveyed expected the Bank of Japan to raise its interest rate (to 1.5%) at its 17–18 December meeting.<a class="src" href="#s9">[9]</a></li>
+    </ul>
+    <div class="assume"><b>Suppose (our assumptions, not news)</b>A family sets a Christmas budget of <span class="num">¥11,000</span> for one Party Barrel and one Lawson strawberry shortcake. Shop prices are as listed in the sources.</div>
+  </section>
+
+  <section class="panel reveal">
+    <div class="kicker">The questions</div>
+    <h2>Five questions, getting harder</h2>
+    <ol class="qs">
+      <li><span class="lvl">Warm-up · percentages</span>
+        <ol type="a">
+          <li>Roughly what did the average cake cost five years ago? By what percentage has the price risen since then?</li>
+          <li>If the price had risen by the same percentage every year, what would that yearly rate be?</li>
+          <li>Why is your answer to (b) <i>smaller</i> than your answer to (a) divided by 5?</li>
+        </ol></li>
+      <li><span class="lvl">Budget · arithmetic</span>
+        <ol type="a">
+          <li>At 2025 regular prices, did ¥11,000 cover the barrel and the strawberry cake? With how much to spare?</li>
+          <li>At 2026 regular prices, how far over budget is the family, in yen and as a percentage of the budget?</li>
+          <li>Two rescue plans: (i) book the barrel early, or (ii) keep the regular barrel and switch to the ¥2,600 plain cake. Which plans fit the budget, and how much does each leave over?</li>
+          <li>The ¥842 frozen cake looks like the bargain of the year. Why is ¥842 not a fair number to compare with the ¥5,500 cake?</li>
+        </ol></li>
+      <li><span class="lvl">Economics · real vs nominal</span>
+        <ol type="a">
+          <li>Nominal pay is up 3.6% and real pay is up 0.9%. What rate of inflation does that imply? Give your answer to one decimal place.</li>
+          <li>Why isn't the exact answer simply 3.6&nbsp;−&nbsp;0.9?</li>
+          <li>Is the average worker better off than a year ago? Is the family in Question 2 better off at Christmas? Explain why both answers can be true.</li>
+        </ol></li>
+      <li><span class="lvl">Psychology · the insight question</span>
+        <p style="margin:0">Real pay has risen for 10 months in a row, yet household spending has fallen for 11. Name two psychological effects that could explain why people feel poorer and keep cutting back, even as their pay pulls ahead of prices. For each, point to a number on this page that would trigger it.</p></li>
+      <li><span class="lvl">Probability · the surprise</span>
+        <ol type="a">
+          <li>Suppose each of the 70 economists decided by flipping a fair coin, independently: heads "hike", tails "no hike". What is the probability that all 70 would agree, one way or the other? Give it as a power of 2 and roughly in standard form.</li>
+          <li>Your answer to (a) is absurdly small, yet unanimous polls like this happen all the time. What is wrong with the coin model? Does "70 out of 70" make a hike 70 times more certain than one economist saying so?</li>
+        </ol></li>
+    </ol>
+  </section>
+
+  <details class="reveal">
+    <summary>Hint</summary>
+    <div><p style="margin:0">Percentages multiply, they don't add. A rise of <i>g</i> per year for <i>n</i> years multiplies a price by (1&nbsp;+&nbsp;<i>g</i>)<sup><i>n</i></sup>, and that one idea unlocks Questions 1 and 3.</p></div>
+  </details>
+
+  <div class="next reveal">
+    <div class="kicker">Solution next week</div>
+    <div class="big" style="margin-top:10px">Answers on Saturday 19 December.</div>
+    <p style="color:var(--dim);margin:12px 0 0">Worked answers, the principle behind them, and the lesson, published alongside Week 2's problem.</p>
+  </div>
+
+  <section class="panel sources reveal" id="sources">
+    <div class="kicker">Sources · all free to read</div>
+    <ol>
+      <li id="s1">Kyodo News via Kanagawa Shimbun, <a href="https://www.kanaloco.jp/news/culture/article-1326366.html" rel="noopener">"Xマスケーキに甘くない物価高"</a> (Christmas cakes hit by rising prices), 5 Dec 2026. Japanese.</li>
+      <li id="s2">Lawson, <a href="https://www.lawson.co.jp/company/news/detail/1532136_2504.html" rel="noopener">2026 Christmas cake reservations open</a> (press release), 14 Sep 2026. Japanese. Prices include tax.</li>
+      <li id="s3">macaroni, <a href="https://macaro-ni.jp/173036" rel="noopener">2025 convenience-store Christmas cake prices</a>, updated 7 Nov 2025. Japanese.</li>
+      <li id="s4">LIMO, <a href="https://limo.media/articles/-/147787" rel="noopener">KFC prices then and now, Christmas 2026</a>, 28 Nov 2026. Japanese.</li>
+      <li id="s5">AppBank, <a href="https://www.appbank.net/2025/11/05/casual-food/2858988.php" rel="noopener">KFC Christmas 2025 menu and prices</a>, 5 Nov 2025. Japanese.</li>
+      <li id="s6">Kyodo News via Kanagawa Shimbun, <a href="https://www.kanaloco.jp/news/social/article-1326904.html" rel="noopener">"実質賃金、10カ月連続増"</a> (Real wages up for 10th straight month), 8 Dec 2026. Japanese.</li>
+      <li id="s7">investingLive, <a href="https://investinglive.com/news/japan-real-wage-growth-slows-to-9-month-low-of-0-9-as-inflation-picks-up-before-boj/" rel="noopener">Japan real wage growth slows to 9-month low of 0.9%</a>, 7 Dec 2026. English.</li>
+      <li id="s8">Statistics Bureau of Japan, <a href="https://www.stat.go.jp/info/mail/pdf/20261208_no1923.pdf" rel="noopener">statistics bulletin, household survey for October 2026</a> (PDF), 8 Dec 2026. Japanese.</li>
+      <li id="s9">FXStreet, <a href="https://www.fxstreet.com/news/boj-to-raise-rates-by-a-quarter-point-in-december-reuters-poll-202612092334" rel="noopener">BoJ to raise rates by a quarter point in December: Reuters poll</a>, 9 Dec 2026. English.</li>
+    </ol>
+  </section>
+
+  <nav class="pager" aria-label="Problem navigation">
+    <a class="btn" href="/problems/">← All problems</a>
+    <span class="btn ghost" aria-disabled="true">Week 1 is the first problem</span>
+  </nav>
+</article>
+</main>
+<nav class="tabbar" aria-label="Main"><a href="/#/"><b>⌂</b>Hub</a><a href="/#/arcade"><b>◈</b>Quiz</a><a href="/#/links"><b>▦</b>Link-4</a><a href="/#/chess"><b>♞&#xFE0E;</b>Chess</a><a href="/problems/" class="on"><b>∑</b>Problems</a></nav>
+<footer><span>SIGNAL STATION · REAL-WORLD PROBLEMS · WEEK 01</span><span>BUILT BY URBAN HASHI</span></footer>
+<script src="/assets/problems.js?v=1797071392" defer></script>
+<!-- Cloudflare Web Analytics (cookie-free) --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "09590168a1494da7a6fb160228a2583c"}'></script>
+</body>
+</html>
