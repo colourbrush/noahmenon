@@ -26,3 +26,15 @@
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.08 });
   els.forEach((el, i) => { el.style.transitionDelay = Math.min(i, 5) * 60 + "ms"; io.observe(el); });
 })();
+(function breakdown() {
+  document.documentElement.classList.add("js");
+  const root = document.querySelector(".rwp"), btn = document.getElementById("split"); if (!root || !btn) return;
+  const store = { get(k) { try { return localStorage.getItem("noah.sp." + k); } catch { return null; } }, set(k, v) { try { localStorage.setItem("noah.sp." + k, v); } catch {} } };
+  const chips = [...root.querySelectorAll(".fchip")];
+  const filter = (subj) => { chips.forEach((c) => c.classList.toggle("on", c.dataset.f === subj));
+    root.querySelectorAll(".step").forEach((s) => { s.hidden = subj !== "all" && s.dataset.subj !== subj; }); store.set("f", subj); };
+  const set = (on) => { root.classList.toggle("split", on); btn.setAttribute("aria-pressed", on); btn.textContent = on ? "Merge back into one problem" : "Break it down by subject"; store.set("on", on ? "1" : "0"); };
+  btn.addEventListener("click", () => set(!root.classList.contains("split")));
+  chips.forEach((c) => c.addEventListener("click", () => filter(c.dataset.f)));
+  set(store.get("on") === "1"); filter(store.get("f") && chips.some((c) => c.dataset.f === store.get("f")) ? store.get("f") : "all");
+})();

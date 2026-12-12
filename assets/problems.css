@@ -45,3 +45,33 @@
 .rwp .row2{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 @media (max-width:700px){ .rwp .panel{padding:20px 18px} .rwp summary{padding:18px} .rwp details>div{padding:0 18px 18px} .rwp ol.qs>li{padding-left:44px} .rwp p,.rwp li{font-size:15px} }
 @media print{ .rwp details>div{display:block} .rwp .next{border-color:#999} }
+
+/* Big Question + blended questions with a "Break it down" subject view */
+.rwp{--s-maths:#c8ff4d;--s-econ:#38f8c8;--s-psych:#b48cff;--s-prob:#ff5fa2;--s-bio:#7cff6b;--s-strat:#4fd6ff;--s-mgmt:#ffb347}
+.rwp .bigq{padding:30px 30px 28px;background:radial-gradient(ellipse 80% 120% at 100% 0%,rgba(200,255,77,.13),transparent 60%),radial-gradient(ellipse 60% 90% at 0% 100%,rgba(255,159,90,.12),transparent 60%),var(--panel)}
+.rwp .bigq p.q{font-family:var(--serif);font-size:clamp(26px,3.6vw,36px);line-height:1.15;margin:10px 0 0;color:var(--text)}
+.rwp .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
+.rwp .toolbar .filters{display:none;gap:6px;flex-wrap:wrap}
+.rwp.split .toolbar .filters{display:flex}
+.rwp .btn[aria-pressed="true"]{background:var(--acc);color:#000;border-color:var(--acc);font-weight:600}
+.rwp .fchip{font-family:var(--pixel);font-size:9px;text-transform:uppercase;border:1px solid var(--line2);border-radius:999px;padding:7px 10px;background:none;color:var(--dim);cursor:pointer}
+.rwp .fchip.on{color:#000;background:var(--text);border-color:var(--text)}
+.rwp .qcard{border-top:1px solid var(--line);padding:22px 0 4px}
+.rwp .qcard:first-of-type{border-top:0;padding-top:4px}
+.rwp .qcard h3{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.1;margin:6px 0 8px}
+.rwp .qcard .qn{font-family:var(--pixel);font-size:10px;color:#000;background:var(--acc);border-radius:7px;padding:4px 7px;margin-right:8px;vertical-align:4px}
+.rwp .subjs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px}
+.rwp .s{font-family:var(--pixel);font-size:8px;text-transform:uppercase;border-radius:999px;padding:4px 8px;border:1px solid currentColor;opacity:.9}
+.rwp [data-subj="maths"],.rwp .s.maths{--c:var(--s-maths)} .rwp [data-subj="econ"],.rwp .s.econ{--c:var(--s-econ)} .rwp [data-subj="psych"],.rwp .s.psych{--c:var(--s-psych)} .rwp [data-subj="prob"],.rwp .s.prob{--c:var(--s-prob)}
+.rwp [data-subj="bio"],.rwp .s.bio{--c:var(--s-bio)} .rwp [data-subj="strat"],.rwp .s.strat{--c:var(--s-strat)} .rwp [data-subj="mgmt"],.rwp .s.mgmt{--c:var(--s-mgmt)}
+.rwp .s{color:var(--c)}
+.rwp .bd{display:grid;gap:10px;margin:14px 0 6px}
+.js .rwp:not(.split) .bd{display:none}
+.rwp .step{border:1px solid var(--line);border-left:3px solid var(--c);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.02);animation:fade .35s ease both}
+.rwp .step .s{margin-bottom:6px;display:inline-block}
+.rwp .step p{margin:0;font-size:15px;line-height:1.6;color:#d8d6cf}
+.rwp .step[hidden]{display:none}
+.rwp .timing{font-family:var(--pixel);font-size:9px;color:var(--dim);text-transform:uppercase;margin-left:auto}
+@media (max-width:700px){ .rwp .bigq{padding:22px 18px} .rwp .qcard h3{font-size:24px} .rwp .timing{margin-left:0;width:100%} }
+@media print{ .rwp .bd{display:grid!important} .rwp .toolbar{display:none} }
+.rwp .qcard h3{text-transform:none;color:var(--text);letter-spacing:-.005em;font-family:var(--serif);font-weight:400}
