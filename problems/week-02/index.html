@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Champion's Gamble Problem · The Saturday Problem, Week 2 | noahmenon.com</title>
+<meta name="description" content="Week 2 of The Saturday Problem: Gukesh gambled in Game 12 and lost his world chess title. Was it a blunder, what was a win really worth, and does chess really burn 6,000 calories a day? Strategy, probability, economics, biology and psychology. Solution next week.">
+<link rel="canonical" href="https://noahmenon.com/problems/week-02/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://noahmenon.com/problems/week-02/">
+<meta property="og:title" content="The Champion's Gamble Problem · The Saturday Problem, Week 2">
+<meta property="og:description" content="A new world chess champion, a gamble that failed, a prize fund with a twist and a viral calorie claim. One big question, three parts, solution next week.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The Champion's Gamble Problem","url":"https://noahmenon.com/problems/week-02/","datePublished":"2026-12-19","learningResourceType":"Problem set","educationalLevel":"Upper secondary (IB Diploma)","teaches":["Decision-making","Chess strategy","Probability and tree diagrams","Incentives","Human physiology","Research methods","Evaluating claims"],"isAccessibleForFree":true,"inLanguage":"en","isPartOf":{"@type":"CreativeWorkSeries","name":"The Saturday Problem","url":"https://noahmenon.com/problems/"},"publisher":{"@type":"Organization","name":"Urban Hashi"}}</script>
+<meta name="theme-color" content="#03050a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0b'/%3E%3Cpolygon points='16,3 28,10 28,22 16,29 4,22 4,10' fill='none' stroke='%23c8ff4d' stroke-width='2'/%3E%3Cpath d='M11 21V11l10 10V11' fill='none' stroke='%23ecebe6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=1797641684">
+<link rel="stylesheet" href="/assets/problems.css?v=1797641684">
+</head>
+<body>
+<canvas id="bg"></canvas><div class="scan"></div><div class="vignette"></div>
+<header>
+  <a class="logo" href="/#/"><svg viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 29,9.5 29,22.5 16,30 3,22.5 3,9.5" fill="none" stroke="#c8ff4d" stroke-width="2"/><path d="M11 22V10l10 12V10" fill="none" stroke="#ecebe6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="s">noah</span><span class="p">//SIGNAL</span></a>
+  <nav>
+    <a href="/#/">Hub</a>
+    <a href="/#/arcade">Quiz Arcade</a>
+    <a href="/#/links">Link-4</a>
+    <a href="/#/chess">Chess Lab</a>
+    <a href="/#/present">Club Deck</a>
+    <a href="/#/lab">AI Lab</a>
+    <a href="/#/signal">Signal</a>
+    <a href="/problems/" class="on">Saturday Problem</a>
+  </nav>
+  <div class="hud">TOKYO <b id="clock">--:--:--</b><br>UPLINK <b>STABLE</b></div>
+</header>
+<main>
+<article class="rwp view">
+  <div class="crumbs"><a href="/problems/">The Saturday Problem</a><span>/</span><span>Week 02</span><span>·</span><time datetime="2026-12-19">19 Dec 2026</time></div>
+  <h1 class="title">The Champion's Gamble Problem</h1>
+  <p class="lede">Chess has a new world champion. On 10 December in Geneva, 21-year-old Javokhir Sindarov took the title from Gukesh Dommaraju with a game to spare. The turning point came in Game 12, when Gukesh, one point down, played for a win with White and lost. That is the champion's gamble. Was it a mistake? And while the world watched, an old headline did the rounds again: that grandmasters burn thousands of calories just sitting at the board.</p>
+  <div class="tags"><span>Decision</span><span>Claim check</span><span>Strategy</span><span>Probability</span><span>Economics</span><span>Biology</span><span>Psychology</span></div>
+
+  <section class="panel bigq reveal">
+    <div class="kicker">The Big Question</div>
+    <p class="q">Gukesh gambled in Game 12 and lost his world title. Was going for it really a blunder, what was each win actually worth in prize money, and should we believe that top-level chess burns 6,000 calories a day?</p>
+  </section>
+
+  <section class="panel reveal">
+    <div class="kicker">The setup · verified facts</div>
+    <h2>What the news says</h2>
+    <ul class="facts">
+      <li>Sindarov beat Gukesh <span class="num">7.5–5.5</span> in the 14-game World Championship match in Geneva. A draw in Game 13 on <b>Thursday 10 December</b> clinched the title, so Game 14 was not played.<a class="src" href="#s1">[1]</a><a class="src" href="#s2">[2]</a></li>
+      <li>Games 1–4 were drawn; Sindarov won Games 5 and 6; Games 7–10 were drawn; Gukesh won Game 11. In Game 12 Gukesh had White, pressed for a win and lost. Game 13 was drawn.<a class="src" href="#s1">[1]</a><a class="src" href="#s2">[2]</a></li>
+      <li>The first player to <span class="num">7.5</span> points wins. At <span class="num">7–7</span> the title goes to rapid tiebreak games (four games at 15 minutes plus 10 seconds a move to start with).<a class="src" href="#s1">[1]</a><a class="src" href="#s3">[3]</a></li>
+      <li>The prize fund was <span class="num">$2.5 million</span>: <span class="num">$200,000</span> to the winner of each game, with the rest split equally. Sindarov received <span class="num">$1.45 million</span> and Gukesh <span class="num">$1.05 million</span>.<a class="src" href="#s1">[1]</a><a class="src" href="#s3">[3]</a></li>
+      <li>In a 2019 ESPN feature, Stanford stress researcher Robert Sapolsky said a player can burn up to <span class="num">6,000</span> calories a day in a tournament; heart-rate monitoring by the company Polar estimated that one grandmaster burned <span class="num">560</span> calories in two hours of play.<a class="src" href="#s4">[4]</a></li>
+      <li>The claim that breathing "triples" during games traces back to a small study of <span class="num">11</span> players rated <span class="num">1329–1921</span> (none of them grandmasters), in which the <i>average</i> breathing rate during games rose only <span class="num">14–18%</span>.<a class="src" href="#s5">[5]</a></li>
+      <li>The brain uses about <span class="num">20%</span> of the body's energy at rest<a class="src" href="#s6">[6]</a>, and a focused, goal-directed task uses only about <span class="num">5%</span> more energy than a resting brain.<a class="src" href="#s7">[7]</a></li>
+    </ul>
+    <div class="assume"><b>Suppose (our assumptions, not news)</b>Before Game 12 (Gukesh 5, Sindarov 6, three games left), Gukesh with White could play normally (win <span class="num">20%</span>, draw <span class="num">70%</span>, lose <span class="num">10%</span>) or push hard (win <span class="num">30%</span>, draw <span class="num">40%</span>, lose <span class="num">30%</span>). In each later game that is played he wins <span class="num">10%</span>, draws <span class="num">80%</span> and loses <span class="num">10%</span>; games are independent, and a tiebreak is 50–50. For Question 3, his body uses about <span class="num">1,700</span> kcal a day at rest, and a long classical game lasts about <span class="num">6</span> hours.</div>
+  </section>
+
+  <section class="panel reveal">
+    <div class="kicker">Three questions · about 10 minutes</div>
+    <h2>Solve it as one problem</h2>
+    <div class="toolbar">
+      <button class="btn" id="split" type="button" aria-pressed="false">Break it down by subject</button>
+      <span class="timing">Steps show where each part sits in the IB Diploma syllabus</span>
+      <div class="filters" role="group" aria-label="Show steps for one subject">
+        <button class="fchip on" data-f="all" type="button">All</button>
+        <button class="fchip" data-f="strat" type="button">Strategy</button>
+        <button class="fchip" data-f="prob" type="button">Probability</button>
+        <button class="fchip" data-f="maths" type="button">Maths</button>
+        <button class="fchip" data-f="econ" type="button">Economics</button>
+        <button class="fchip" data-f="mgmt" type="button">Management</button>
+        <button class="fchip" data-f="bio" type="button">Biology</button>
+        <button class="fchip" data-f="psych" type="button">Psychology</button>
+      </div>
+    </div>
+
+    <div class="qcard">
+      <div class="subjs"><span class="s strat">Strategy</span><span class="s prob">Probability</span><span class="s psych">Psychology</span></div>
+      <h3><span class="qn">01</span>Push, or play safe?</h3>
+      <p style="margin:0">One point down with three games left, Gukesh had White in Game 12. Using our numbers, which plan gave him the better chance of keeping his title: playing normally, or pushing hard, even though pushing triples his chance of losing the game? And does losing the game prove he chose wrong?</p>
+      <div class="bd">
+        <div class="step" data-subj="strat"><span class="s strat">Strategy</span><span class="ib">IB · Maths AA/AI · Topic 4 Statistics and probability</span><p>Think a move ahead before you calculate. After a Game 12 win, draw or loss, what is the score, and exactly what does Gukesh need from the last two games to finish level at 7–7 or ahead?</p></div>
+        <div class="step" data-subj="prob"><span class="s prob">Probability</span><span class="ib">IB · Maths AA/AI · Topic 4 Statistics and probability</span><p>Find his chance of keeping the title after each Game 12 result. One of the three needs no tree at all: why? Then combine them with a tree diagram for each plan. Which comes out ahead, and by how much?</p></div>
+        <div class="step" data-subj="psych"><span class="s psych">Psychology</span><span class="ib">IB · Psychology · Cognitive approach</span><p>Fans called Game 12 a blunder because it was lost. Why do we judge a decision by how it turned out? And why might a player who is behind be more willing to take a gamble than one who is ahead?</p></div>
+      </div>
+    </div>
+
+    <div class="qcard">
+      <div class="subjs"><span class="s maths">Maths</span><span class="s econ">Economics</span><span class="s mgmt">Management</span></div>
+      <h3><span class="qn">02</span>What was a win really worth?</h3>
+      <p style="margin:0">Every game won paid $200,000. So did Sindarov's three wins leave him $600,000 better off than if every game had been drawn? Compared with a draw, how much did one decisive game really move each player's prize, and why would the organisers pay prize money this way?</p>
+      <div class="bd">
+        <div class="step" data-subj="maths"><span class="s maths">Maths</span><span class="ib">IB · Maths AA/AI · Topic 1 Number and algebra</span><p>Check Sindarov's $1.45 million and Gukesh's $1.05 million from the rules. Then work out what each would have received if all the games had been drawn.</p></div>
+        <div class="step" data-subj="econ"><span class="s econ">Economics</span><span class="ib">IB · Economics · Unit 2 Microeconomics</span><p>Where does a winner's $200,000 actually come from? Compare one won game with one drawn game for <i>both</i> players. What behaviour at the board is this rule trying to change?</p></div>
+        <div class="step" data-subj="mgmt"><span class="s mgmt">Management</span><span class="ib">IB · Economics · Unit 2 Microeconomics</span><p>You run the next match. For players whose real prize is the title, would this money change how they play a game they could draw? Suggest one change to the rules, and say how the players would respond to it.</p></div>
+      </div>
+    </div>
+
+    <div class="qcard">
+      <div class="subjs"><span class="s bio">Biology</span><span class="s maths">Maths</span><span class="s psych">Psychology</span></div>
+      <h3><span class="qn">03</span>Claim check: 6,000 calories a day?</h3>
+      <p style="margin:0">Using the brain's real energy budget, roughly how many extra calories does hard thinking burn in a 6-hour game? How does that compare with the headline? Where might the big numbers come from, and how would you test the claim properly?</p>
+      <div class="bd">
+        <div class="step" data-subj="bio"><span class="s bio">Biology</span><span class="ib">IB · Biology · Theme C Interaction and interdependence</span><p>Which process releases energy in brain cells, and what fuel does the brain mostly run on? Heart rate and breathing really do rise in a tense game, even sitting still: what in the body causes that, and why would a watch that estimates calories from heart rate get it wrong here?</p></div>
+        <div class="step" data-subj="maths"><span class="s maths">Maths</span><span class="ib">IB · Maths AA/AI · Topic 1 Number and algebra</span><p>Using our resting figure, how many kcal a day does the brain use? How much extra is 5% of that for 6 hours? Compare it with the extra the headline claims above a resting day: roughly how many times bigger is the claim?</p></div>
+        <div class="step" data-subj="psych"><span class="s psych">Psychology</span><span class="ib">IB · Psychology · Research methodology</span><p>Look at the study behind "breathing triples": who took part, how many, and was "triple" the average or the highest moment? Design a fairer test of how much energy grandmasters really use during a game.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <details class="reveal">
+    <summary>Hint</summary>
+    <div><p style="margin:0">Work backwards, like analysing an endgame: in Question 1, first find his chances after each possible Game 12 result, then combine. In Questions 2 and 3, keep asking: compared with what?</p></div>
+  </details>
+
+  <div class="next reveal">
+    <div class="kicker">Solution next week</div>
+    <div class="big" style="margin-top:10px">Answers on Saturday 26 December.</div>
+    <p style="color:var(--dim);margin:12px 0 0">The answer to the Big Question first, then each subject's part worked step by step, then the lesson. Published alongside Week 3's problem.</p>
+  </div>
+
+  <section class="panel sources reveal" id="sources">
+    <div class="kicker">Sources · all free to read</div>
+    <ol>
+      <li id="s1">Chess.com, <a href="https://www.chess.com/news/view/2026-fide-world-chess-championship-game-13" rel="noopener">Sindarov crowned 19th undisputed World Champion with game to spare</a>, 10 Dec 2026 (updated 11 Dec). English.</li>
+      <li id="s2">Al Jazeera, <a href="https://www.aljazeera.com/news/2026/12/11/uzbekistans-javokhir-sindarov-wins-world-chess-championship-at-21" rel="noopener">Uzbekistan's Javokhir Sindarov wins World Chess Championship at 21</a>, 11 Dec 2026. English.</li>
+      <li id="s3">Wikipedia, <a href="https://en.wikipedia.org/wiki/World_Chess_Championship_2026" rel="noopener">World Chess Championship 2026</a> (match regulations: format, tiebreaks, prize fund), accessed 19 Dec 2026. English.</li>
+      <li id="s4">ESPN, Aishwarya Kumar, <a href="https://www.espn.com/espn/story/_/id/27593253" rel="noopener">The grandmaster diet: How to lose weight while barely moving</a>, 13 Sep 2019. English.</li>
+      <li id="s5">Adam Strandberg (Substack), <a href="https://strandbergbio.substack.com/p/chess-grandmasters-do-not-burn-6000" rel="noopener">Chess grandmasters do not burn 6000 calories per day</a>, 28 Jun 2025. English.</li>
+      <li id="s6">BrainFacts.org (Society for Neuroscience), <a href="https://www.brainfacts.org/brain-anatomy-and-function/anatomy/2019/how-much-energy-does-the-brain-use-020119" rel="noopener">How much energy does the brain use?</a>, 1 Feb 2019. English.</li>
+      <li id="s7">Quanta Magazine, Conor Feehly, <a href="https://www.quantamagazine.org/how-much-energy-does-it-take-to-think-20250604/" rel="noopener">How much energy does it take to think?</a>, 4 Jun 2025. English.</li>
+    </ol>
+  </section>
+
+  <nav class="pager" aria-label="Problem navigation">
+    <a class="btn" href="/problems/week-01/#solution">← Week 1: The Gray Christmas Problem (solution now up)</a>
+    <a class="btn" href="/problems/">All problems</a>
+  </nav>
+</article>
+</main>
+<nav class="tabbar" aria-label="Main"><a href="/#/"><b>⌂</b>Hub</a><a href="/#/arcade"><b>◈</b>Quiz</a><a href="/#/links"><b>▦</b>Link-4</a><a href="/#/chess"><b>♞&#xFE0E;</b>Chess</a><a href="/problems/" class="on"><b>∑</b>Problems</a></nav>
+<footer><span>SIGNAL STATION · THE SATURDAY PROBLEM · WEEK 02</span><span>BUILT BY URBAN HASHI</span></footer>
+<script src="/assets/problems.js?v=1797641684" defer></script>
+<!-- Cloudflare Web Analytics (cookie-free) --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "09590168a1494da7a6fb160228a2583c"}'></script>
+</body>
+</html>

@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Gray Christmas Problem · The Saturday Problem, Week 1 | noahmenon.com</title>
-<meta name="description" content="Week 1 of The Saturday Problem: is Christmas really costing a Tokyo family more, and what should they do before Sunday? Three real-world questions blending maths, economics, psychology and probability. Solution next week.">
+<meta name="description" content="Week 1 of The Saturday Problem: is Christmas really costing a Tokyo family more, and what should they do before Sunday? Three real-world questions blending maths, economics, psychology and probability, with the full worked solution.">
 <link rel="canonical" href="https://noahmenon.com/problems/week-01/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://noahmenon.com/problems/week-01/">
 <meta property="og:title" content="The Gray Christmas Problem · The Saturday Problem, Week 1">
-<meta property="og:description" content="Christmas in Tokyo costs more, pay is up, and 70 economists agree on one thing. One big question, three parts, solution next week.">
+<meta property="og:description" content="Christmas in Tokyo costs more, pay is up, and 70 economists agree on one thing. One big question, three parts, and now the full solution.">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The Gray Christmas Problem","url":"https://noahmenon.com/problems/week-01/","datePublished":"2026-12-12","learningResourceType":"Problem set","educationalLevel":"Upper secondary (IB Diploma)","teaches":["Decision-making","Percentage change","Compound growth","Real versus nominal wages","Business decisions","Behavioural economics","Social psychology","Probability"],"isAccessibleForFree":true,"inLanguage":"en","isPartOf":{"@type":"CreativeWorkSeries","name":"The Saturday Problem","url":"https://noahmenon.com/problems/"},"publisher":{"@type":"Organization","name":"Urban Hashi"}}</script>
 <meta name="theme-color" content="#03050a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0b'/%3E%3Cpolygon points='16,3 28,10 28,22 16,29 4,22 4,10' fill='none' stroke='%23c8ff4d' stroke-width='2'/%3E%3Cpath d='M11 21V11l10 10V11' fill='none' stroke='%23ecebe6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono&family=Silkscreen&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=1797089852">
-<link rel="stylesheet" href="/assets/problems.css?v=1797089852">
+<link rel="stylesheet" href="/assets/style.css?v=1797641684">
+<link rel="stylesheet" href="/assets/problems.css?v=1797641684">
 </head>
 <body>
 <canvas id="bg"></canvas><div class="scan"></div><div class="vignette"></div>
@@ -118,11 +118,63 @@
     <div><p style="margin:0">Percentages multiply, they don't add: compare ratios, not differences. That one idea unlocks most of the maths here.</p></div>
   </details>
 
-  <div class="next reveal">
-    <div class="kicker">Solution next week</div>
-    <div class="big" style="margin-top:10px">Answers on Saturday 19 December.</div>
-    <p style="color:var(--dim);margin:12px 0 0">The answer to the Big Question first, then each subject's part worked step by step, then the lesson. Published alongside Week 2's problem.</p>
-  </div>
+  <section class="panel sol reveal" id="solution">
+    <div class="kicker">Solution · published 19 Dec 2026</div>
+    <h2>The answer to the Big Question</h2>
+    <p class="verdict">Yes: this family's Christmas costs more, even compared with their pay, though the average worker is slightly better off. The smart move was to book the barrel by Sunday (or switch cake). And 70 economists out of 70 was a clearly signalled decision, not 70 separate proofs.</p>
+    <div class="update"><b>What happened next.</b> On 18 December the Bank of Japan raised its policy rate by 0.25 points to <span class="num">1.5%</span>, its third rise of 2026, so the 70 economists were right. But the board's own vote was <span class="num">7–2</span>: two members wanted to wait. The experts outside the room agreed more than the people making the decision.<a class="src" href="#s10">[10]</a></div>
+
+    <h3 class="sh"><span class="qn">01</span>Book now, switch, or wait?</h3>
+    <p>Booking the barrel by Sunday is the only way to keep the strawberry cake within budget, and only just: ¥10 to spare. Doing nothing overspends by ¥490. Switching to the plain cake leaves ¥2,410. The ¥842 cake is not a like-for-like bargain: it is smaller and unfinished. KFC's early price is a planning tool, and the deadline makes the same ¥500 feel urgent.</p>
+    <div class="steps">
+      <div class="sstep" data-subj="maths"><span class="s maths">Maths</span><span class="ib">Maths AA/AI Topic 1 Number and algebra: percentages</span>
+        <p>Regular barrel + strawberry cake: <span class="num">¥5,990 + ¥5,500 = ¥11,490</span>, which is <span class="num">¥490</span> over budget (<span class="num">490 ÷ 11,000 ≈ 4.5%</span> over).<br>Early barrel + strawberry cake: <span class="num">¥5,490 + ¥5,500 = ¥10,990</span>, fits with <span class="num">¥10</span> left.<br>Regular barrel + plain cake: <span class="num">¥5,990 + ¥2,600 = ¥8,590</span>, leaves <span class="num">¥2,410</span>.<br>Early saving: <span class="num">500 ÷ 5,990 ≈ 0.083 = 8.3%</span> of the regular barrel price.</p></div>
+      <div class="sstep" data-subj="maths"><span class="s maths">Maths</span><span class="ib">Maths AA/AI Topic 3 Geometry and trigonometry: area and scale factor</span>
+        <p>Areas scale with the square of the length: <span class="num">(12 ÷ 15)<sup>2</sup> = 0.8<sup>2</sup> = 0.64</span>, so the ¥842 cake has about 64% of the top area. It is also undecorated: with your own cream and fruit it costs about ¥1,000–2,000. Still cheap, but a smaller, home-finished cake is a different product, so its ¥842 price tag is not a fair comparison.</p></div>
+      <div class="sstep" data-subj="econ"><span class="s econ">Economics</span><span class="ib">Builds on Economics 2.5 Elasticity of demand (PED); price discrimination is beyond the current syllabus</span>
+        <p>Almost all of KFC Japan's Christmas demand lands on one or two days, around 24 December. Early orders let it forecast demand and plan chicken, production and staff for that peak. Charging late bookers more is <b>price discrimination</b>: people who book at the last minute are less price-sensitive (more price-inelastic), so they will still pay ¥5,990. The idea comes from PED, but price discrimination itself is no longer in the IB Economics syllabus.</p></div>
+      <div class="sstep" data-subj="psych"><span class="s psych">Psychology</span><span class="ib">Psychology: Cognitive approach, concept Bias · Economics 2.4 behavioural economics (framing)</span>
+        <p>A deadline creates <b>urgency and scarcity</b>: the offer feels as if it is disappearing. <b>Loss aversion</b> means a loss hurts more than an equal gain pleases, so "don't lose your ¥500" pushes harder than "save ¥500". That is <b>framing</b>: the same money, described as a loss. Present bias (putting off a small task now) is also a good answer: it is the reason a deadline is needed at all.</p></div>
+    </div>
+
+    <h3 class="sh"><span class="qn">02</span>Are they really worse off?</h3>
+    <p>Yes, for this basket. Their Christmas rose 9.6% while pay rose 3.6%, so it is about 5.8% more expensive in pay terms. The average worker is slightly better off, about 0.9% after inflation, but averages hide individual baskets: strawberry cake and fried chicken rose much faster than prices in general.</p>
+    <div class="steps">
+      <div class="sstep" data-subj="maths"><span class="s maths">Maths</span><span class="ib">Maths AA/AI Topic 1 Number and algebra: percentage change</span>
+        <p>2025: <span class="num">¥5,490 + ¥4,990 = ¥10,480</span>. 2026: <span class="num">¥11,490</span>.<br>Change: <span class="num">11,490 ÷ 10,480 ≈ 1.0964</span>, a rise of about <span class="num">9.6%</span>.<br>Relative to pay: <span class="num">1.0964 ÷ 1.036 ≈ 1.058</span>, so about <span class="num">5.8%</span> more expensive in pay terms (not 9.6 − 3.6 = 6.0, which is only an approximation).</p></div>
+      <div class="sstep" data-subj="maths"><span class="s maths">Maths</span><span class="ib">Maths AA SL 1.3 Geometric sequences and series · 1.4 Financial applications (compound growth)</span>
+        <p>Five years ago: <span class="num">¥4,857 − ¥1,000 ≈ ¥3,857</span>. Rise: <span class="num">4,857 ÷ 3,857 ≈ 1.259</span>, about 26%.<br>Steady yearly rate r: <span class="num">(1 + r)<sup>5</sup> = 1.259</span>, so <span class="num">1 + r = 1.259<sup>1/5</sup> ≈ 1.047</span>: about <span class="num">4.7%</span> a year.<br>That is less than <span class="num">26 ÷ 5 ≈ 5.2%</span> because each year's rise is charged on a bigger base: growth compounds.</p></div>
+      <div class="sstep" data-subj="econ"><span class="s econ">Economics</span><span class="ib">Economics 3.1 Measuring economic activity (real vs nominal) · 3.3 Macroeconomic objectives (inflation, the CPI basket)</span>
+        <p>Real growth is a ratio: <span class="num">1 + real = (1 + nominal) ÷ (1 + inflation)</span>. So <span class="num">1 + inflation = 1.036 ÷ 1.009 ≈ 1.027</span>: about <span class="num">2.7%</span>. Subtracting (3.6 − 0.9 = 2.7) happens to give the same answer here because the rates are small, but it is only an approximation. The official measure for real wages, consumer prices excluding owners' imputed rent, was reported as 2.8%; the gap is rounding in the published 3.6% and 0.9%.<a class="src" href="#s6">[6]</a> The CPI is an average basket. A family that spends more of its money on goods that rose fast, like strawberries and chicken, faces higher personal inflation than the average.</p></div>
+      <div class="sstep" data-subj="psych"><span class="s psych">Psychology</span><span class="ib">Psychology: Cognitive approach, concept Bias · Economics 2.4 behavioural economics (anchoring)</span>
+        <p><b>Reference prices and anchoring:</b> people remember last year's ¥4,990 cake and ¥5,490 barrel, so ¥5,500 and ¥5,990 feel like a loss. <b>Loss aversion</b> makes that price rise loom larger than an equal pay rise. Also good answers: the price <i>level</i> stays high even when the inflation <i>rate</i> slows; prices are seen every day while pay arrives once a month; and mental accounting (a "Christmas budget" feels squeezed even if total income is up). To be fair, falling spending has non-psychological causes too: an ageing population spends less, and the household survey is a small, noisy sample.</p></div>
+    </div>
+
+    <h3 class="sh"><span class="qn">03</span>Should they believe the 70 economists?</h3>
+    <p>Believe the forecast, but not because of the count. 70 out of 70 would be astonishing if the forecasts were independent, but they are not: everyone reads the same data, and the Bank of Japan signals its plans in advance on purpose. So 70 matching votes carry far less information than 70 independent ones.</p>
+    <div class="steps">
+      <div class="sstep" data-subj="prob"><span class="s prob">Probability</span><span class="ib">Maths AA SL 4.6 Combined and independent events</span>
+        <p>All 70 say "rise": <span class="num">(1/2)<sup>70</sup></span>. All 70 say "hold": also <span class="num">(1/2)<sup>70</sup></span>.<br>Total: <span class="num">2 × (1/2)<sup>70</sup> = 2<sup>−69</sup> ≈ 1.7 × 10<sup>−21</sup></span>.<br>Misleading, because the multiplication rule only works for <b>independent</b> events, and these forecasts are not coin flips.</p></div>
+      <div class="sstep" data-subj="econ"><span class="s econ">Economics</span><span class="ib">Economics 3.5 Monetary policy (central bank interest rates); forward guidance goes beyond the syllabus</span>
+        <p>Forecasters use the same inflation and wage figures and listen to the same speeches. Central banks deliberately signal what they plan to do (<b>forward guidance</b>) so that a rate rise does not shock markets, borrowers and the currency. When a decision has been signalled clearly, agreement is the expected result, not extra evidence.</p></div>
+      <div class="sstep" data-subj="psych"><span class="s psych">Psychology</span><span class="ib">Psychology: Sociocultural approach (conformity, Asch)</span>
+        <p><b>Conformity and herding:</b> in Asch's line studies many people went along with a clearly wrong group answer. For a forecaster there is also a career cost: being wrong alone looks worse than being wrong with everyone else, so a doubter has a reason to stay with the crowd.</p></div>
+    </div>
+
+    <p class="principle">Percentages multiply, they don't add; and agreement only counts as evidence when it's independent.</p>
+    <div class="lesson"><span class="kick2" style="margin-top:0">The lesson</span>Booking a week early was worth ¥500 here, and that habit of acting before the deadline compounds like interest. A family with an ¥11,000 plan beat a ¥490 surprise. KFC's early price was a move with a purpose, so read it the way a chess player reads an opponent's move: what does it get them? And when everyone agrees, ask whether they each checked, or just listened to the same voice. Last thought: someone fries that chicken and decorates those cakes all through Christmas Eve, and they deserve a thank-you.</div>
+
+    <span class="kick2">Where this is in your IB course</span>
+    <ul class="iblist">
+      <li>Maths AA/AI Topic 1 Number and algebra: percentages and percentage change</li>
+      <li>Maths AA SL 1.3 Geometric sequences and series; 1.4 Financial applications (compound growth)</li>
+      <li>Maths AA/AI Topic 3 Geometry and trigonometry: area scale factor</li>
+      <li>Maths AA SL 4.6 Combined and independent events</li>
+      <li>Economics 2.4 Critique of the maximizing behaviour of consumers and producers (framing, anchoring); 2.5 Elasticity of demand (price discrimination itself is beyond the syllabus)</li>
+      <li>Economics 3.1 Measuring economic activity; 3.3 Macroeconomic objectives (inflation, CPI); 3.5 Monetary policy</li>
+      <li>Psychology: Cognitive approach (concept: Bias); Sociocultural approach (conformity)</li>
+    </ul>
+  </section>
 
   <section class="panel sources reveal" id="sources">
     <div class="kicker">Sources · all free to read</div>
@@ -136,18 +188,19 @@
       <li id="s7">investingLive, <a href="https://investinglive.com/news/japan-real-wage-growth-slows-to-9-month-low-of-0-9-as-inflation-picks-up-before-boj/" rel="noopener">Japan real wage growth slows to 9-month low of 0.9%</a>, 7 Dec 2026. English.</li>
       <li id="s8">Statistics Bureau of Japan, <a href="https://www.stat.go.jp/info/mail/pdf/20261208_no1923.pdf" rel="noopener">statistics bulletin, household survey for October 2026</a> (PDF), 8 Dec 2026. Japanese.</li>
       <li id="s9">FXStreet, <a href="https://www.fxstreet.com/news/boj-to-raise-rates-by-a-quarter-point-in-december-reuters-poll-202612092334" rel="noopener">BoJ to raise rates by a quarter point in December: Reuters poll</a>, 9 Dec 2026. English.</li>
+      <li id="s10">Babypips, <a href="https://www.babypips.com/news/headline-boj-hiked-150-ueda-mum-future-tightening-2026-12-18" rel="noopener">BOJ hiked to 1.50% as expected, but Ueda stays mum on further tightening</a>, 18 Dec 2026. English.</li>
     </ol>
   </section>
 
   <nav class="pager" aria-label="Problem navigation">
     <a class="btn" href="/problems/">← All problems</a>
-    <span class="btn ghost" aria-disabled="true">Week 1 is the first problem</span>
+    <a class="btn" href="/problems/week-02/">Week 2: The Champion's Gamble Problem →</a>
   </nav>
 </article>
 </main>
 <nav class="tabbar" aria-label="Main"><a href="/#/"><b>⌂</b>Hub</a><a href="/#/arcade"><b>◈</b>Quiz</a><a href="/#/links"><b>▦</b>Link-4</a><a href="/#/chess"><b>♞&#xFE0E;</b>Chess</a><a href="/problems/" class="on"><b>∑</b>Problems</a></nav>
 <footer><span>SIGNAL STATION · THE SATURDAY PROBLEM · WEEK 01</span><span>BUILT BY URBAN HASHI</span></footer>
-<script src="/assets/problems.js?v=1797089852" defer></script>
+<script src="/assets/problems.js?v=1797641684" defer></script>
 <!-- Cloudflare Web Analytics (cookie-free) --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "09590168a1494da7a6fb160228a2583c"}'></script>
 </body>
 </html>
