@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Champion's Gamble Problem · The Saturday Problem, Week 2 | noahmenon.com</title>
-<meta name="description" content="Week 2 of The Saturday Problem: Gukesh gambled in Game 12 and lost his world chess title. Was it a blunder, what was a win really worth, and does chess really burn 6,000 calories a day? Strategy, probability, economics, biology and psychology. Solution next week.">
+<meta name="description" content="Week 2 of The Saturday Problem: Gukesh gambled in Game 12 and lost his world chess title. Was it a blunder, what was a win really worth, and does chess really burn 6,000 calories a day? Strategy, probability, economics, biology and psychology. Full worked solution included.">
 <link rel="canonical" href="https://noahmenon.com/problems/week-02/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://noahmenon.com/problems/week-02/">
 <meta property="og:title" content="The Champion's Gamble Problem · The Saturday Problem, Week 2">
-<meta property="og:description" content="A new world chess champion, a gamble that failed, a prize fund with a twist and a viral calorie claim. One big question, three parts, solution next week.">
+<meta property="og:description" content="A new world chess champion, a gamble that failed, a prize fund with a twist and a viral calorie claim. One big question, three parts, and the full worked solution.">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The Champion's Gamble Problem","url":"https://noahmenon.com/problems/week-02/","datePublished":"2026-12-19","learningResourceType":"Problem set","educationalLevel":"Upper secondary (IB Diploma)","teaches":["Decision-making","Chess strategy","Probability and tree diagrams","Incentives","Human physiology","Research methods","Evaluating claims"],"isAccessibleForFree":true,"inLanguage":"en","isPartOf":{"@type":"CreativeWorkSeries","name":"The Saturday Problem","url":"https://noahmenon.com/problems/"},"publisher":{"@type":"Organization","name":"Urban Hashi"}}</script>
 <meta name="theme-color" content="#03050a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0b'/%3E%3Cpolygon points='16,3 28,10 28,22 16,29 4,22 4,10' fill='none' stroke='%23c8ff4d' stroke-width='2'/%3E%3Cpath d='M11 21V11l10 10V11' fill='none' stroke='%23ecebe6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono&family=Silkscreen&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=1797641684">
-<link rel="stylesheet" href="/assets/problems.css?v=1797641684">
+<link rel="stylesheet" href="/assets/style.css?v=1798246446">
+<link rel="stylesheet" href="/assets/problems.css?v=1798246446">
 </head>
 <body>
 <canvas id="bg"></canvas><div class="scan"></div><div class="vignette"></div>
@@ -120,11 +120,57 @@
     <div><p style="margin:0">Work backwards, like analysing an endgame: in Question 1, first find his chances after each possible Game 12 result, then combine. In Questions 2 and 3, keep asking: compared with what?</p></div>
   </details>
 
-  <div class="next reveal">
-    <div class="kicker">Solution next week</div>
-    <div class="big" style="margin-top:10px">Answers on Saturday 26 December.</div>
-    <p style="color:var(--dim);margin:12px 0 0">The answer to the Big Question first, then each subject's part worked step by step, then the lesson. Published alongside Week 3's problem.</p>
-  </div>
+  <section class="panel sol reveal" id="solution">
+    <div class="kicker">Solution · published 26 Dec 2026</div>
+    <h2>The answer to the Big Question</h2>
+    <p class="verdict">No, going for it was not a blunder. With our numbers, pushing raised Gukesh's chance of keeping the title from about 16% to about 19%, and losing the game doesn't prove the choice was wrong. Each win was worth only $100,000 more than a draw, so Sindarov finished $200,000 ahead of an all-draw match, not $600,000. And no: hard thinking burns only a few extra calories. The 6,000 figure seems to come from multiplying a <i>peak</i> breathing rate by a normal day's food.</p>
+    <div class="update"><b>One more detail from the rules.</b> The match regulations have a twist we left out of the setup: if the match had finished 7–7 and gone to tiebreaks (or in a couple of other very close finishes), the split would have been fixed at <span class="num">$1.3 million</span> and <span class="num">$1.2 million</span>, whatever the game wins. So in a real all-draw match the winner would have taken $1.3 million after the tiebreak. Under the simple rule in our setup it would have been $1.25 million each.<a class="src" href="#s3">[3]</a></div>
+
+    <h3 class="sh"><span class="qn">01</span>Push, or play safe?</h3>
+    <p>Pushing was the better plan: about <span class="num">18.75%</span> against <span class="num">16.35%</span>. The reason is surprising: for Gukesh a draw in Game 12 was almost as bad as a loss (it left him only a 9% chance), so tripling his chance of losing cost very little, while the extra wins were worth a lot. Losing the game shows the gamble failed, not that it was wrong.</p>
+    <div class="steps">
+      <div class="sstep" data-subj="strat"><span class="s strat">Strategy</span><span class="ib">Maths AA SL 4.6 Combined events (tree diagrams), applied to working backwards</span>
+        <p>Gukesh needs to finish on 7 (tiebreak) or 7.5+ (title kept).<br>Win Game 12: <span class="num">6–6</span>, two games left, any result is possible.<br>Draw: <span class="num">5.5–6.5</span>, he needs <span class="num">1.5</span> points from 2 games for a tiebreak, 2 to keep the title outright.<br>Lose: <span class="num">5–7</span>, he must win <i>both</i> remaining games just to reach a tiebreak.</p></div>
+      <div class="sstep" data-subj="prob"><span class="s prob">Probability</span><span class="ib">Maths AA SL 4.6 Combined and independent events (tree diagrams)</span>
+        <p>After a win (6–6) no tree is needed: the last two games are equal for both players, so by symmetry his chance is <span class="num">0.5</span>.<br>After a draw: win–win <span class="num">0.1 × 0.1 = 0.01</span> (title), win–draw or draw–win <span class="num">2 × 0.1 × 0.8 = 0.16</span> (tiebreak, half of that: 0.08). Total <span class="num">0.01 + 0.08 = 0.09</span>.<br>After a loss: win–win then a tiebreak, <span class="num">0.01 × 0.5 = 0.005</span>.<br>Play normally: <span class="num">0.2 × 0.5 + 0.7 × 0.09 + 0.1 × 0.005 = 0.1 + 0.063 + 0.0005 = 0.1635</span>.<br>Push: <span class="num">0.3 × 0.5 + 0.4 × 0.09 + 0.3 × 0.005 = 0.15 + 0.036 + 0.0015 = 0.1875</span>.<br>Pushing wins by about <span class="num">2.4</span> percentage points, roughly 15% better in relative terms.</p></div>
+      <div class="sstep" data-subj="psych"><span class="s psych">Psychology</span><span class="ib">Psychology: Cognitive approach, concept Bias (outcome and hindsight bias) · Economics 2.4 behavioural economics (loss aversion); prospect theory goes a little beyond the syllabus</span>
+        <p><b>Outcome bias</b>: we judge a decision by its result rather than by the information available when it was made. <b>Hindsight bias</b> then makes the loss feel as if it was obvious all along. Being behind changes how risk feels too: in <b>prospect theory</b>, people facing a loss become <b>risk-seeking</b>, while people ahead protect what they have. Here that instinct happened to match the maths, since a safe draw would have been a slow loss.</p></div>
+    </div>
+
+    <h3 class="sh"><span class="qn">02</span>What was a win really worth?</h3>
+    <p>Not $200,000. The bonus comes out of the shared pool, so half of it is paid by the loser: compared with a draw, a win moves the winner up <span class="num">$100,000</span> and the loser down <span class="num">$100,000</span>. Sindarov's three wins and one loss left him <span class="num">$200,000</span> better off than an all-draw split. The rule exists to reward fighting chess, but next to the title it is small change.</p>
+    <div class="steps">
+      <div class="sstep" data-subj="maths"><span class="s maths">Maths</span><span class="ib">Maths AA/AI Topic 1 Number and algebra</span>
+        <p>Four decisive games: <span class="num">4 × $200,000 = $800,000</span>. Pool left: <span class="num">$2,500,000 − $800,000 = $1,700,000</span>, so <span class="num">$850,000</span> each.<br>Sindarov: <span class="num">3 × $200,000 + $850,000 = $1,450,000</span>. Gukesh: <span class="num">$200,000 + $850,000 = $1,050,000</span>. Both match the reported prizes.<br>All draws: <span class="num">$2,500,000 ÷ 2 = $1,250,000</span> each. Sindarov is <span class="num">$200,000</span> ahead of that, not $600,000.</p></div>
+      <div class="sstep" data-subj="econ"><span class="s econ">Economics</span><span class="ib">Economics Unit 1 Introduction to economics (incentives) · 2.4 behavioural economics</span>
+        <p>One won game instead of a draw: the winner gains <span class="num">$200,000</span>, but the pool shrinks by $200,000, so each player's share drops by <span class="num">$100,000</span>. Winner: <span class="num">+$200,000 − $100,000 = +$100,000</span>. Loser: <span class="num">−$100,000</span>. Check Sindarov: <span class="num">3 × (+$100,000) + 1 × (−$100,000) = +$200,000</span>. The rule is an <b>incentive</b> against short, safe draws: it makes a decisive game pay a little more than a peaceful one.</p></div>
+      <div class="sstep" data-subj="mgmt"><span class="s mgmt">Management</span><span class="ib">Incentive design (tournament theory) is beyond the IB syllabus; it builds on Economics Unit 1 (incentives)</span>
+        <p>For players playing for the world title, $100,000 is unlikely to change a decision that affects the crown, sponsorships and their place in history. Good answers: make the win bonus much bigger, or pay it only for wins with Black; ban draw offers entirely, as the "Sofia rules" do; or pay per point scored rather than per win. Then say how players respond: a bigger bonus may tempt the leader to keep fighting, but no money will make a player risk a title they only need a draw to win.</p></div>
+    </div>
+
+    <h3 class="sh"><span class="qn">03</span>Claim check: 6,000 calories a day?</h3>
+    <p>No. Using the brain's real energy budget, six hours of hard thinking burns about <span class="num">4</span> extra kcal: roughly a thousand times less than the headline's extra 4,300 kcal. A tense game really does raise heart rate and breathing, through stress hormones, but heart-rate watches turn that into "exercise" calories. And the "breathing triples" study was 11 amateurs, measured at their peak moments.</p>
+    <div class="steps">
+      <div class="sstep" data-subj="bio"><span class="s bio">Biology</span><span class="ib">Biology C1.2 Cell respiration · C3.1 Integration of body systems (adrenaline, control of heart and ventilation rate)</span>
+        <p>Brain cells release energy by <b>aerobic respiration</b>, running mostly on <b>glucose</b>. Stress triggers the <b>fight-or-flight response</b>: adrenaline from the adrenal glands and sympathetic nerves raise heart rate and breathing even while sitting still. A watch that estimates calories from heart rate assumes the heart is speeding up to feed working muscles, so for a stressed, seated player it overestimates.</p></div>
+      <div class="sstep" data-subj="maths"><span class="s maths">Maths</span><span class="ib">Maths AA/AI Topic 1 Number and algebra (estimation, orders of magnitude)</span>
+        <p>Brain at rest: <span class="num">20% × 1,700 = 340</span> kcal a day.<br>Extra for 6 hours of focus: <span class="num">340 × 0.05 × 6/24 = 4.25</span> kcal, about the energy in a couple of grapes.<br>The claim's extra: <span class="num">6,000 − 1,700 = 4,300</span> kcal. Ratio: <span class="num">4,300 ÷ 4.25 ≈ 1,000</span>. Even the Polar estimate, 560 kcal in two hours, is about four times the <span class="num">1,700 ÷ 12 ≈ 142</span> kcal a resting body uses in two hours.</p></div>
+      <div class="sstep" data-subj="psych"><span class="s psych">Psychology</span><span class="ib">Psychology: Research methodology (sampling, generalisability; concept: Measurement)</span>
+        <p>The breathing study had <b>11</b> players rated 1329–1921: a tiny sample, and no grandmasters, so it can't be <b>generalised</b> to them. "Tripled" was the highest 10-second moment, while the <i>average</i> rose only 14–18%. When asked whether he got 6,000 by multiplying a tripling by a normal 2,000-calorie day, Sapolsky replied "something like that".<a class="src" href="#s5">[5]</a> A fairer test: measure grandmasters' oxygen use (indirect calorimetry) sitting at rest and then during real tournament games, so each player is his own control, or track a whole tournament's energy use with doubly labelled water.</p></div>
+    </div>
+
+    <p class="principle">Judge a decision by the odds when you made it, not by how it turned out; and always ask "compared with what?"</p>
+    <div class="lesson"><span class="kick2" style="margin-top:0">The lesson</span>Gukesh lost the game and the title, but by our numbers he played the position, not the hope: when a draw is a slow defeat, the bold move is the sensible one. That's worth remembering the next time a good decision goes badly, in chess or anywhere else: look at the choice, not just the result. The same habit catches bad headlines: $200,000 a win turns out to be $100,000, and 6,000 calories turns out to be four. And after the match Gukesh praised Sindarov as "another amazing young world champion". Losing well is a skill too.<a class="src" href="#s8">[8]</a></div>
+
+    <span class="kick2">Where this is in your IB course</span>
+    <ul class="iblist">
+      <li>Maths AA SL 4.6 Combined and independent events (tree diagrams)</li>
+      <li>Maths AA/AI Topic 1 Number and algebra: estimation and orders of magnitude</li>
+      <li>Economics Unit 1 Introduction to economics (incentives); 2.4 behavioural economics (loss aversion); prospect theory and tournament theory go beyond the syllabus</li>
+      <li>Biology C1.2 Cell respiration; C3.1 Integration of body systems</li>
+      <li>Psychology: Cognitive approach (concept: Bias); Research methodology (sampling, generalisability; concept: Measurement)</li>
+    </ul>
+  </section>
 
   <section class="panel sources reveal" id="sources">
     <div class="kicker">Sources · all free to read</div>
@@ -136,18 +182,20 @@
       <li id="s5">Adam Strandberg (Substack), <a href="https://strandbergbio.substack.com/p/chess-grandmasters-do-not-burn-6000" rel="noopener">Chess grandmasters do not burn 6000 calories per day</a>, 28 Jun 2025. English.</li>
       <li id="s6">BrainFacts.org (Society for Neuroscience), <a href="https://www.brainfacts.org/brain-anatomy-and-function/anatomy/2019/how-much-energy-does-the-brain-use-020119" rel="noopener">How much energy does the brain use?</a>, 1 Feb 2019. English.</li>
       <li id="s7">Quanta Magazine, Conor Feehly, <a href="https://www.quantamagazine.org/how-much-energy-does-it-take-to-think-20250604/" rel="noopener">How much energy does it take to think?</a>, 4 Jun 2025. English.</li>
+      <li id="s8">Open Magazine, <a href="https://openthemagazine.com/sports/gukesh-hails-javokhir-sindarov-as-another-amazing-young-world-champion-after-losing-chess-title" rel="noopener">Gukesh hails Javokhir Sindarov as 'another amazing young world champion' after losing chess title</a>, 11 Dec 2026. English.</li>
     </ol>
   </section>
 
   <nav class="pager" aria-label="Problem navigation">
     <a class="btn" href="/problems/week-01/#solution">← Week 1: The Gray Christmas Problem (solution now up)</a>
     <a class="btn" href="/problems/">All problems</a>
+    <a class="btn" href="/problems/week-03/">Week 3: The Christmas Miracle Problem →</a>
   </nav>
 </article>
 </main>
 <nav class="tabbar" aria-label="Main"><a href="/#/"><b>⌂</b>Hub</a><a href="/#/arcade"><b>◈</b>Quiz</a><a href="/#/links"><b>▦</b>Link-4</a><a href="/#/chess"><b>♞&#xFE0E;</b>Chess</a><a href="/problems/" class="on"><b>∑</b>Problems</a></nav>
 <footer><span>SIGNAL STATION · THE SATURDAY PROBLEM · WEEK 02</span><span>BUILT BY URBAN HASHI</span></footer>
-<script src="/assets/problems.js?v=1797641684" defer></script>
+<script src="/assets/problems.js?v=1798246446" defer></script>
 <!-- Cloudflare Web Analytics (cookie-free) --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "09590168a1494da7a6fb160228a2583c"}'></script>
 </body>
 </html>

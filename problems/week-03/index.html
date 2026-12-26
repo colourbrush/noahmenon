@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Christmas Miracle Problem · The Saturday Problem, Week 3 | noahmenon.com</title>
+<meta name="description" content="Week 3 of The Saturday Problem: on Christmas Day, England's A&amp;E departments suddenly get much quieter. Where did the patients go, should hospitals plan around it, and were those visits ever needed? Maths, statistics, economics, psychology, biology and management. Solution next week.">
+<link rel="canonical" href="https://noahmenon.com/problems/week-03/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://noahmenon.com/problems/week-03/">
+<meta property="og:title" content="The Christmas Miracle Problem · The Saturday Problem, Week 3">
+<meta property="og:description" content="A new study finds A&amp;E visits plunge on Christmas Day. One big question about hospitals, holidays and human choices, three parts, solution next week.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The Christmas Miracle Problem","url":"https://noahmenon.com/problems/week-03/","datePublished":"2026-12-26","learningResourceType":"Problem set","educationalLevel":"Upper secondary (IB Diploma)","teaches":["Percentages and baselines","Interpreting statistics","Demand","Human physiology","Research methods","Planning and resource allocation","Evaluating claims"],"isAccessibleForFree":true,"inLanguage":"en","isPartOf":{"@type":"CreativeWorkSeries","name":"The Saturday Problem","url":"https://noahmenon.com/problems/"},"publisher":{"@type":"Organization","name":"Urban Hashi"}}</script>
+<meta name="theme-color" content="#03050a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0b'/%3E%3Cpolygon points='16,3 28,10 28,22 16,29 4,22 4,10' fill='none' stroke='%23c8ff4d' stroke-width='2'/%3E%3Cpath d='M11 21V11l10 10V11' fill='none' stroke='%23ecebe6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=1798246446">
+<link rel="stylesheet" href="/assets/problems.css?v=1798246446">
+</head>
+<body>
+<canvas id="bg"></canvas><div class="scan"></div><div class="vignette"></div>
+<header>
+  <a class="logo" href="/#/"><svg viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 29,9.5 29,22.5 16,30 3,22.5 3,9.5" fill="none" stroke="#c8ff4d" stroke-width="2"/><path d="M11 22V10l10 12V10" fill="none" stroke="#ecebe6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="s">noah</span><span class="p">//SIGNAL</span></a>
+  <nav>
+    <a href="/#/">Hub</a>
+    <a href="/#/arcade">Quiz Arcade</a>
+    <a href="/#/links">Link-4</a>
+    <a href="/#/chess">Chess Lab</a>
+    <a href="/#/present">Club Deck</a>
+    <a href="/#/lab">AI Lab</a>
+    <a href="/#/signal">Signal</a>
+    <a href="/problems/" class="on">Saturday Problem</a>
+  </nav>
+  <div class="hud">TOKYO <b id="clock">--:--:--</b><br>UPLINK <b>STABLE</b></div>
+</header>
+<main>
+<article class="rwp view">
+  <div class="crumbs"><a href="/problems/">The Saturday Problem</a><span>/</span><span>Week 03</span><span>·</span><time datetime="2026-12-26">26 Dec 2026</time></div>
+  <h1 class="title">The Christmas Miracle Problem</h1>
+  <p class="lede">Every winter, England's hospital emergency departments (A&amp;E) are some of the most crowded places in the country. Then, on one day a year, a large share of the patients simply stay away. A study published on 15 December, titled "A Christmas miracle?", measured how big that drop is. That's the miracle in our title. The question is what it really means: for the people who stayed home, for the staff who were waiting for them, and for everyone who has to plan next winter.</p>
+  <div class="tags"><span>Decision</span><span>Claim check</span><span>Maths</span><span>Statistics</span><span>Economics</span><span>Psychology</span><span>Biology</span><span>Management</span></div>
+
+  <section class="panel bigq reveal">
+    <div class="kicker">The Big Question</div>
+    <p class="q">On Christmas Day a big share of England's A&amp;E patients stay home, and deaths don't seem to rise afterwards. Were those visits ever really needed, and should hospitals plan their staff around the Christmas dip?</p>
+  </section>
+
+  <section class="panel reveal">
+    <div class="kicker">The setup · verified facts</div>
+    <h2>What the news says</h2>
+    <ul class="facts">
+      <li>Researchers analysed <span class="num">8,723,240</span> adult attendances at NHS emergency departments and urgent treatment centres in England from <b>1 October 2024 to 28 February 2025</b>.<a class="src" href="#s1">[1]</a><a class="src" href="#s2">[2]</a></li>
+      <li>On Christmas Day 2024, <span class="num">35,618</span> adults attended: the lowest day of the whole period. After adjusting for other factors, that was <span class="num">25%</span> fewer than on non-holiday days. Before adjustment, it was about <span class="num">40%</span> below the usual level for that day of the week.<a class="src" href="#s1">[1]</a><a class="src" href="#s2">[2]</a></li>
+      <li>Other holidays had smaller drops: Christmas Eve about <span class="num">11%</span>, New Year's Day <span class="num">10%</span>, Boxing Day about <span class="num">6%</span> and New Year's Eve about <span class="num">5%</span>.<a class="src" href="#s1">[1]</a><a class="src" href="#s2">[2]</a></li>
+      <li>On Christmas Day, non-urgent attendances fell <span class="num">45%</span>, standard ones about <span class="num">36%</span> and urgent ones <span class="num">8%</span>; the most urgent showed no clear change. Walk-ins fell about <span class="num">38%</span>, while emergency ambulance arrivals showed no clear change.<a class="src" href="#s1">[1]</a></li>
+      <li>Attendances rose slightly after Christmas, but not by enough to make up for the drop. The departments stay open and fully staffed on Christmas Day.<a class="src" href="#s1">[1]</a></li>
+      <li>Looking at 12 winters of daily deaths in England, the researchers found no evidence of more deaths in the three weeks after Christmas than in the three weeks before.<a class="src" href="#s1">[1]</a></li>
+      <li>The authors suggest that family gatherings may act as "informal social triage", with symptoms discussed together.<a class="src" href="#s2">[2]</a></li>
+    </ul>
+    <div class="assume"><b>Suppose (our assumptions, not news)</b>Our hospital is made up. On a normal winter day it sees <span class="num">200</span> adults: <span class="num">30</span> non-urgent, <span class="num">90</span> standard, <span class="num">60</span> urgent and <span class="num">20</span> most urgent. Each needs, on average, <span class="num">20</span>, <span class="num">40</span>, <span class="num">90</span> and <span class="num">180</span> minutes of doctors' time. On Christmas Day each group changes by the national percentages above. For Question 3, suppose that <span class="num">1</span> in every <span class="num">2,000</span> of the visits missing on Christmas Day was someone who died because they stayed home, and that England has about <span class="num">1,500</span> deaths a day in winter, which naturally rises and falls by around <span class="num">100</span> from day to day.</div>
+  </section>
+
+  <section class="panel reveal">
+    <div class="kicker">Three questions · about 10 minutes</div>
+    <h2>Solve it as one problem</h2>
+    <div class="toolbar">
+      <button class="btn" id="split" type="button" aria-pressed="false">Break it down by subject</button>
+      <span class="timing">Steps show where each part sits in the IB Diploma syllabus</span>
+      <div class="filters" role="group" aria-label="Show steps for one subject">
+        <button class="fchip on" data-f="all" type="button">All</button>
+        <button class="fchip" data-f="maths" type="button">Maths</button>
+        <button class="fchip" data-f="econ" type="button">Economics</button>
+        <button class="fchip" data-f="psych" type="button">Psychology</button>
+        <button class="fchip" data-f="bio" type="button">Biology</button>
+        <button class="fchip" data-f="mgmt" type="button">Management</button>
+      </div>
+    </div>
+
+    <div class="qcard">
+      <div class="subjs"><span class="s maths">Maths</span><span class="s econ">Economics</span><span class="s psych">Psychology</span></div>
+      <h3><span class="qn">01</span>How many patients stayed home, and why?</h3>
+      <p style="margin:0">If 35,618 visits was 25% fewer than expected, how many visits went missing on Christmas Day? Why do reports also say "about 40%", and which number should a planner trust? Then use the pattern across urgency groups to explain who stayed home, and what made staying home feel like the better choice.</p>
+      <div class="bd">
+        <div class="step" data-subj="maths"><span class="s maths">Maths</span><span class="ib">IB · Maths AA/AI · Topic 1 Number and algebra</span><p>25% fewer than <i>what</i>? Call the expected number of visits <i>E</i> and write an equation. Is the number missing the same as 25% of 35,618?</p></div>
+        <div class="step" data-subj="maths"><span class="s maths">Maths</span><span class="ib">IB · Maths AA/AI · Topic 4 Statistics and probability</span><p>Use the study's total and dates to find the average number of attendances per day. How far below that average was Christmas Day? Why might "an average day", "a usual day of that week" and "an adjusted non-holiday day" give three different drops?</p></div>
+        <div class="step" data-subj="econ"><span class="s econ">Economics</span><span class="ib">IB · Economics · Unit 2 Microeconomics</span><p>A visit to A&amp;E is free to the patient, but it still costs them something. What does someone give up by spending Christmas afternoon in a waiting room? Think of that as a price that jumps on 25 December. How strongly did each urgency group respond to it, and what does that tell you about which visits were a choice?</p></div>
+        <div class="step" data-subj="psych"><span class="s psych">Psychology</span><span class="ib">IB · Psychology · Sociocultural approach</span><p>How could talking your symptoms over with the family around the table change your decision to go? Give one way it could help, and one way it could go wrong.</p></div>
+      </div>
+    </div>
+
+    <div class="qcard">
+      <div class="subjs"><span class="s maths">Maths</span><span class="s bio">Biology</span><span class="s mgmt">Management</span></div>
+      <h3><span class="qn">02</span>Send a quarter of the doctors home?</h3>
+      <p style="margin:0">A manager reads "25% fewer patients" and plans 25% fewer doctors for next Christmas Day. Using our hospital's numbers, by how much does the doctors' work actually fall? Is the plan safe, and what would you do instead, remembering the staff and what happens in the days after Christmas?</p>
+      <div class="bd">
+        <div class="step" data-subj="maths"><span class="s maths">Maths</span><span class="ib">IB · Maths AA/AI · Topic 1 Number and algebra</span><p>Work out how many of each group arrive on Christmas Day, and the percentage fall in patients. Then do the same for total doctor-minutes. Why are the two percentages different?</p></div>
+        <div class="step" data-subj="bio"><span class="s bio">Biology</span><span class="ib">IB · Biology · Theme B Form and function</span><p>Patients with a heart attack or a stroke don't wait for Boxing Day. What happens to heart muscle or brain cells when the blood supply to them is blocked, and why does every hour matter?</p></div>
+        <div class="step" data-subj="mgmt"><span class="s mgmt">Management</span><span class="ib">IB · Economics · Unit 1 Introduction to economics</span><p>Staff want Christmas with their families too, and departments get busier after the holiday. Design a fair rota for 24–28 December: who works when, how you decide fairly, and your plan B if a bad flu week arrives straight after Christmas.</p></div>
+      </div>
+    </div>
+
+    <div class="qcard">
+      <div class="subjs"><span class="s maths">Maths</span><span class="s psych">Psychology</span><span class="s econ">Economics</span></div>
+      <h3><span class="qn">03</span>Claim check: "they were never needed"</h3>
+      <p style="margin:0">A columnist writes: "A quarter of A&amp;E patients vanish at Christmas and nobody dies, so those visits were never needed. Charge non-urgent patients a fee." Does the evidence support the first sentence? Would the fee work, and would it be fair?</p>
+      <div class="bd">
+        <div class="step" data-subj="maths"><span class="s maths">Maths</span><span class="ib">IB · Maths AA/AI · Topic 4 Statistics and probability</span><p>Using our assumptions, how many deaths would the missing Christmas Day visits cause? How many deaths does England have in three weeks of winter? Could comparing the totals before and after Christmas ever spot the difference?</p></div>
+        <div class="step" data-subj="psych"><span class="s psych">Psychology</span><span class="ib">IB · Psychology · Research methodology</span><p>This study observed what happened; nobody was assigned to stay home. What can't it tell us about the people who didn't come? Describe what you would need to find out about them, and how.</p></div>
+        <div class="step" data-subj="econ"><span class="s econ">Economics</span><span class="ib">IB · Economics · Unit 2 Microeconomics</span><p>A fee is a real price. Using what Christmas Day revealed, whose visits would fall most? Who might be put off who really needs care, and who would that hit hardest?</p></div>
+      </div>
+    </div>
+  </section>
+
+  <details class="reveal">
+    <summary>Hint</summary>
+    <div><p style="margin:0">Every percentage in this story hides a "compared with what?". Before you calculate anything, write down the baseline: expected visits, normal patients, normal minutes, normal deaths.</p></div>
+  </details>
+
+  <div class="next reveal">
+    <div class="kicker">Solution next week</div>
+    <div class="big" style="margin-top:10px">Answers on Saturday 2 January 2027.</div>
+    <p style="color:var(--dim);margin:12px 0 0">The answer to the Big Question first, then each subject's part worked step by step, then the lesson. Published alongside Week 4's problem.</p>
+  </div>
+
+  <section class="panel sources reveal" id="sources">
+    <div class="kicker">Sources · all free to read</div>
+    <ol>
+      <li id="s1">University of Oxford, <a href="https://www.ox.ac.uk/news/2026-12-16-ae-visits-fall-by-a-quarter-on-christmas-day-but-the-sickest-patients-still-come" rel="noopener">A&amp;E visits fall by a quarter on Christmas Day, but the sickest patients still come</a>, 16 Dec 2026. English. On the study "A Christmas miracle? Estimating discretionary attendances at emergency departments in England", <i>Emergency Medicine Journal</i>.</li>
+      <li id="s2">BMJ Group, <a href="https://bmjgroup.com/emergency-department-attendances-in-england-plunge-by-25-on-christmas-day/" rel="noopener">Emergency department attendances in England plunge by 25% on Christmas Day</a> (press release), 15 Dec 2026. English.</li>
+    </ol>
+  </section>
+
+  <nav class="pager" aria-label="Problem navigation">
+    <a class="btn" href="/problems/week-02/#solution">← Week 2: The Champion's Gamble Problem (solution now up)</a>
+    <a class="btn" href="/problems/">All problems</a>
+  </nav>
+</article>
+</main>
+<nav class="tabbar" aria-label="Main"><a href="/#/"><b>⌂</b>Hub</a><a href="/#/arcade"><b>◈</b>Quiz</a><a href="/#/links"><b>▦</b>Link-4</a><a href="/#/chess"><b>♞&#xFE0E;</b>Chess</a><a href="/problems/" class="on"><b>∑</b>Problems</a></nav>
+<footer><span>SIGNAL STATION · THE SATURDAY PROBLEM · WEEK 03</span><span>BUILT BY URBAN HASHI</span></footer>
+<script src="/assets/problems.js?v=1798246446" defer></script>
+<!-- Cloudflare Web Analytics (cookie-free) --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "09590168a1494da7a6fb160228a2583c"}'></script>
+</body>
+</html>
