@@ -3,12 +3,12 @@
 > Free, no-sign-up study games for IB Diploma students and chess players. Scores stay in the visitor's browser.
 
 ## What's on the site
-- Quiz Arcade: multiple-choice decks for IB Economics, IB Psychology and IB Biology, plus Sport Lab and Game Theory, each answer explained. New questions weekly.
+- Quiz Arcade: multiple-choice decks for IB Economics, IB Psychology and IB Biology, plus Sport Lab and Game Theory, each answer explained. New questions are added when the community reaches 100 plays.
 - Chess Lab: a daily checkmate puzzle from a real game (Lichess puzzle database, CC0), each with exactly one solution, a library by rating, classic patterns (back-rank, Arabian, corner knight) and a puzzle builder.
 - Club Deck: builds chess-club puzzle presentations and exports them to PowerPoint in one click.
 - Link-4: a daily word-connection grid (four groups of four).
 - AI Lab: short interactive missions explaining AI and rating maths (such as the Elo formula) with sliders and charts, no code.
-- The Saturday Problem: one news-based maths, economics, psychology or probability problem each Saturday; solutions follow a week later. https://noahmenon.com/problems/
+- The Saturday Problem: news-based problems in maths, economics, psychology or probability, each with a worked solution a week later. Visitors vote for the next one (100 votes). https://noahmenon.com/problems/
 
 ## Links
 - Home: https://noahmenon.com/

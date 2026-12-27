@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Saturday Problem: one news-based maths puzzle a week | noahmenon.com</title>
-<meta name="description" content="One problem a week drawn from real news, solvable in 5–10 minutes: maths, statistics, probability, economics, psychology, biology and strategy. Problem now, solution next week.">
+<title>The Saturday Problem: news-based maths puzzles | noahmenon.com</title>
+<meta name="description" content="Problems drawn from real news, solvable in 5–10 minutes: maths, statistics, probability, economics, psychology, biology and strategy. Worked solutions included. Vote for the next one.">
 <link rel="canonical" href="https://noahmenon.com/problems/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://noahmenon.com/problems/">
 <meta property="og:title" content="The Saturday Problem · Signal Station">
-<meta property="og:description" content="One news-based problem a week, where intuition gives the wrong answer and the maths explains why. Problem now, solution next week.">
+<meta property="og:description" content="News-based problems where intuition gives the wrong answer and the maths explains why. Vote for the next one.">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWorkSeries","name":"The Saturday Problem","url":"https://noahmenon.com/problems/","description":"One problem a week drawn from real news, covering maths, statistics, probability, economics, psychology, biology and strategy. Solutions follow a week later.","inLanguage":"en","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Urban Hashi"},"hasPart":[{"@type":"LearningResource","name":"The Christmas Miracle Problem","url":"https://noahmenon.com/problems/week-03/","datePublished":"2026-12-26"},{"@type":"LearningResource","name":"The Champion's Gamble Problem","url":"https://noahmenon.com/problems/week-02/","datePublished":"2026-12-19"},{"@type":"LearningResource","name":"The Gray Christmas Problem","url":"https://noahmenon.com/problems/week-01/","datePublished":"2026-12-12"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWorkSeries","name":"The Saturday Problem","url":"https://noahmenon.com/problems/","description":"Problems drawn from real news, covering maths, statistics, probability, economics, psychology, biology and strategy. Solutions follow a week later.","inLanguage":"en","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Urban Hashi"},"hasPart":[{"@type":"LearningResource","name":"The Christmas Miracle Problem","url":"https://noahmenon.com/problems/week-03/","datePublished":"2026-12-26"},{"@type":"LearningResource","name":"The Champion's Gamble Problem","url":"https://noahmenon.com/problems/week-02/","datePublished":"2026-12-19"},{"@type":"LearningResource","name":"The Gray Christmas Problem","url":"https://noahmenon.com/problems/week-01/","datePublished":"2026-12-12"}]}</script>
 <meta name="theme-color" content="#03050a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0b'/%3E%3Cpolygon points='16,3 28,10 28,22 16,29 4,22 4,10' fill='none' stroke='%23c8ff4d' stroke-width='2'/%3E%3Cpath d='M11 21V11l10 10V11' fill='none' stroke='%23ecebe6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono&family=Silkscreen&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=1798371940">
-<link rel="stylesheet" href="/assets/problems.css?v=1798371940">
+<link rel="stylesheet" href="/assets/style.css?v=1798372950">
+<link rel="stylesheet" href="/assets/problems.css?v=1798372950">
 </head>
 <body>
 <canvas id="bg"></canvas><div class="scan"></div><div class="vignette"></div>
@@ -40,8 +40,10 @@
 <div class="rwp view">
   <div class="kicker">The Saturday Problem · from the news</div>
   <h1 class="title">The news, <em>as a puzzle.</em></h1>
-  <p class="lede">One real question a week, taken from the news with real numbers: the kind a sharp family would actually argue about. Solve it as one problem in about 10 minutes, or break it down by subject: maths, statistics, probability, economics, psychology, biology or strategy. Look for the moment your intuition gives the wrong answer: that's the point.</p>
-  <div class="tags"><span>Problem now</span><span>Solution next week</span><span>Sources linked</span></div>
+  <p class="lede">Real questions, taken from the news with real numbers: the kind a sharp family would actually argue about. Solve it as one problem in about 10 minutes, or break it down by subject: maths, statistics, probability, economics, psychology, biology or strategy. Look for the moment your intuition gives the wrong answer: that's the point.</p>
+  <div class="tags"><span>Problem now</span><span>Solution a week later</span><span>Sources linked</span></div>
+
+  <div class="vote reveal" data-vote="problem" style="margin:0 0 28px"></div>
 
   <div class="kicker reveal" style="margin:10px 0 14px">Archive</div>
   <div class="archive">
@@ -67,13 +69,14 @@
 
   <section class="panel reveal" style="margin-top:28px">
     <div class="kicker">How it works</div>
-    <p style="margin:10px 0 0;color:#d8d6cf">Each Saturday a new problem goes up: one Big Question, at most three parts, one hint, and a button that splits it into subject steps, each tagged with where it sits in the IB Diploma syllabus. The following Saturday its full solution appears on the same page, with worked answers, the principle behind them and a short lesson, alongside the next problem. Every number from the news is linked to a free source; anything we made up for the puzzle is labelled "suppose".</p>
+    <p style="margin:10px 0 0;color:#d8d6cf">You decide when the next problem is written: at 100 votes, a new one goes up on the following Saturday. Each has one Big Question, at most three parts, one hint, and a button that splits it into subject steps, each tagged with where it sits in the IB Diploma syllabus. A week later its full solution appears on the same page, with worked answers, the principle behind them and a short lesson. Every number from the news is linked to a free source; anything we made up for the puzzle is labelled "suppose".</p>
   </section>
 </div>
 </main>
 <nav class="tabbar" aria-label="Main"><a href="/#/"><b>⌂</b>Hub</a><a href="/#/arcade"><b>◈</b>Quiz</a><a href="/#/links"><b>▦</b>Link-4</a><a href="/#/chess"><b>♞&#xFE0E;</b>Chess</a><a href="/problems/" class="on"><b>∑</b>Problems</a></nav>
 <footer><span>SIGNAL STATION · THE SATURDAY PROBLEM</span><span>BUILT BY URBAN HASHI</span></footer>
-<script src="/assets/problems.js?v=1798371940" defer></script>
+<script src="/assets/problems.js?v=1798372950" defer></script>
+<script type="module">import { mountVotes } from "/assets/votes.js?v=1798372950"; mountVotes();</script>
 <!-- Cloudflare Web Analytics (cookie-free) --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "09590168a1494da7a6fb160228a2583c"}'></script>
 </body>
 </html>

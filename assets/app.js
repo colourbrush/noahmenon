@@ -1,9 +1,10 @@
 import { Chess, validateFen } from "../vendor/chess.js?v=1";
-import { GAMES, WARMUPS, LINE } from "./games.js?v=1798371940";
-import { DECKS, LINKS, PUZZLES, ORACLE, UPDATED } from "./data.js?v=1798371940";
-import { loadSheet, SHEET } from "./sheet.js?v=1798371940";
+import { GAMES, WARMUPS, LINE } from "./games.js?v=1798372950";
+import { DECKS, LINKS, PUZZLES, ORACLE, UPDATED } from "./data.js?v=1798372950";
+import { loadSheet, SHEET } from "./sheet.js?v=1798372950";
 import { labView } from "./lab.js?v=1795457417";
-import { WEEKLY } from "./weekly.js?v=1798371940";
+import { WEEKLY } from "./weekly.js?v=1798372950";
+import { countPlay, mountVotes } from "./votes.js?v=1798372950";
 
 /* ---------- utils ---------- */
 const $ = (s, el = document) => el.querySelector(s);
@@ -260,7 +261,7 @@ views[""] = () => {
         <div class="step"><div class="d">MON–FRI · 2 MIN</div><h4>Daily Mix</h4><p>Six questions across Econ, Psych, Bio, sport and game theory. Explanations after every answer. Keep the streak alive.</p></div>
         <div class="step"><div class="d">EVERY DAY · 3 MIN</div><h4>Puzzle of the day</h4><p>A forced mate from a real game, with exactly one solution. Monday is gentle. Sunday is not.</p></div>
         <div class="step"><div class="d">CLUB DAY</div><h4>Build the session</h4><p>Make puzzles, drop them into a deck, present them full-screen, or export to PowerPoint in one click.</p></div>
-        <div class="step"><div class="d">SATURDAY</div><h4>New signal drops</h4><p>Fresh questions, a new Link-4 grid and Oracle tips land automatically every week.</p></div>
+        <div class="step"><div class="d">AT 100 PLAYS</div><h4>New signal drops</h4><p>Every finished quiz or cleared grid counts. At 100, the AI writes fresh questions and a new Link-4 grid.</p></div>
       </div>
     </section>
 
@@ -330,7 +331,8 @@ views["arcade"] = (sub) => {
   if (sub) return runQuiz(sub);
   const best = store.get("best", {});
   const v = h(`<div class="view"><h2 class="title">Quiz Arcade</h2><div class="sub">// 20 seconds a question. Faster answers score more. Read the explanation after each one.</div>
-    <div class="grid g3" id="decks"></div></div>`);
+    <div class="grid g3" id="decks"></div><div class="vote" data-vote="quiz" style="margin-top:22px"></div></div>`);
+  mountVotes(v);
   const decks = $("#decks", v);
   decks.append(h(`<a class="panel portal deck" href="#/arcade/daily">${corners}<div class="big" style="color:#fff">✦</div><h3>Daily Mix</h3><p>6 questions from every deck. Keeps your streak alive.</p><div class="label">best ${best.daily ?? "-"}</div></a>`));
   decks.append(h(`<a class="panel portal deck" href="#/arcade/edit">${corners}<div class="big" style="color:#ffb347">✎</div><h3>Quiz Editor</h3><p>Make your own decks or edit a copy of any deck. Export to share.</p><div class="label">${Object.keys(store.get("mydecks", {})).length} custom decks</div></a>`));
@@ -377,7 +379,7 @@ function runQuiz(deck, custom, meta) {
   }
   function end() {
     const best = store.get("best", {}); const nb = !custom && score > (best[deck] ?? 0); if (nb) { best[deck] = score; store.set("best", best); }
-    if (deck === "daily") { mission("mix"); const s = store.get("streak", { n: 0, last: "" }), today = tokyoDate(), y = new Date(Date.now() + 9 * 3600e3 - 86400e3).toISOString().slice(0, 10);
+    countPlay(); if (deck === "daily") { mission("mix"); const s = store.get("streak", { n: 0, last: "" }), today = tokyoDate(), y = new Date(Date.now() + 9 * 3600e3 - 86400e3).toISOString().slice(0, 10);
       if (s.last !== today) { s.n = s.last === y ? s.n + 1 : 1; s.last = today; store.set("streak", s); } }
     qa.innerHTML = `<div class="label" style="text-align:center">transmission complete</div><div class="score">${score}</div>
       <p style="text-align:center">${right}/${qs.length} correct${nb ? " · NEW BEST" : ""}</p>
@@ -464,7 +466,7 @@ views["links"] = () => {
   $("#sb", v).onclick = () => {
     if (sel.size !== 4 || !lives) return;
     const g = grid.findIndex(([, w]) => w.every((x) => sel.has(x)));
-    if (g >= 0) { solved.push(g); words = words.filter((w) => !sel.has(w)); sel.clear(); msg.className = "msg good"; msg.textContent = solved.length === 4 ? "GRID CLEARED." : "Group locked in."; if (solved.length === 4) mission("links"); }
+    if (g >= 0) { solved.push(g); words = words.filter((w) => !sel.has(w)); sel.clear(); msg.className = "msg good"; msg.textContent = solved.length === 4 ? "GRID CLEARED." : "Group locked in."; if (solved.length === 4) { mission("links"); countPlay(); } }
     else { const close = grid.some(([, w]) => w.filter((x) => sel.has(x)).length === 3); lives--; msg.className = "msg bad"; msg.textContent = close ? "One away…" : "Not a group.";
       if (!lives) { msg.textContent = "Out of attempts. Here are the answers."; grid.forEach((_, k) => { if (!solved.includes(k)) solved.push(k); }); words = []; } }
     draw();
@@ -698,7 +700,7 @@ views["signal"] = () => {
         <div class="k">Plays</div><div class="v">Pokémon · Fortnite · daily word & quiz puzzles</div></div>
       <div class="panel">${corners}<h3>Mission log</h3>
         <p>▸ Reach a first FIDE rating</p><p>▸ Run a club puzzle battle every week</p><p>▸ Keep the Daily Mix streak alive</p><p>▸ Turn IB notes into quiz decks</p>
-        <h3 style="margin-top:20px">Station</h3><p class="label">Content refreshes weekly. Everything you score is saved only in this browser.</p></div>
+        <h3 style="margin-top:20px">Station</h3><p class="label">New content unlocks when the community plays and votes. Everything you score is saved only in this browser.</p></div>
     </div></div>`));
 };
 
