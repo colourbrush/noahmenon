@@ -93,16 +93,13 @@ export const LINKS = [
     ["Economic indices", ["GDP","CPI","GINI","HDI"]] ]
 ];
 
-// Mate-in-N puzzles. The solver checks every move, so any winning line counts.
+// Classic patterns for the club. Each must have exactly one key move. The puzzle of the day comes from games.js.
 export const PUZZLES = [
   { name: "Back Rank", fen: "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1", n: 1, hint: "The king's own pawns are its prison." },
   { name: "Corner Knight", fen: "6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1", n: 1, hint: "A knight in the corner's blind spot." },
   { name: "Arabian Mate", fen: "7k/R7/5N2/8/8/8/8/6K1 w - - 0 1", n: 1, hint: "Rook and knight, a 1,000-year-old pattern." },
   { name: "Four-Move Trap", fen: "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4", n: 1, hint: "f7 is only defended by the king." },
-  { name: "Rook Ladder", fen: "7k/8/8/8/8/8/R7/1R5K w - - 0 1", n: 2, hint: "Two rooks climb like a ladder." },
-  { name: "Overloaded Rook", fen: "4r1k1/5ppp/8/8/8/8/5PPP/2Q1R1K1 w - - 0 1", n: 2, hint: "One defender, two jobs." },
-  { name: "Dark-Square Net", fen: "6k1/5p1p/6pB/8/8/8/5PPP/3Q2K1 w - - 0 1", n: 2, hint: "The bishop already covers g7." },
-  { name: "Queen Box", fen: "k7/8/1K6/8/8/8/8/7Q w - - 0 1", n: 1, hint: "Your king has already done half the work." }
+  { name: "Rook Ladder", fen: "6k1/R7/8/8/8/8/8/1R4K1 w - - 0 1", n: 1, hint: "Two rooks climb like a ladder." }
 ];
 
 // Oracle transmissions: one per day.

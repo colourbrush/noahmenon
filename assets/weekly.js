@@ -16,10 +16,7 @@ export const WEEKLY = {
     ["chess", "A bishop attacks a knight, and the knight's own king stands behind it on the same diagonal, so the knight cannot legally move. What is this called?", "A pin", ["A fork", "Zugzwang", "Castling"], "This is an absolute pin: moving the knight would expose the king to check, which is illegal. Attack a pinned piece again and it often falls, because it cannot run away."],
     ["chess", "Under FIDE rules, the same position appears for the third time with the same player to move. What happens?", "A player can claim a draw", ["The player who repeated the moves loses", "The game restarts from the beginning", "The player to move must play a different move"], "Threefold repetition lets a player claim a draw. If the same position occurs five times, the arbiter declares the game drawn automatically. Players who are losing often hunt for a perpetual check for this reason."]
   ],
-  puzzles: [
-    { name: "Morphy's Mate", fen: "r6k/pp5p/8/8/8/4B3/PP6/6RK w - - 0 1", n: 1, hint: "Your rook already seals the g-file. Find the long diagonal." },
-    { name: "Greco's Sacrifice", fen: "r4r1k/pp4pp/8/5P1Q/2B5/5R2/PP4PP/6K1 w - - 0 1", n: 2, hint: "Give up the queen to drag the king out. Your bishop guards g8 and your pawn guards g6." }
-  ],
+  puzzles: [],
   links: [
     [ ["Bones of the body", ["FEMUR", "TIBIA", "ULNA", "PATELLA"]],
       ["Parts of a circle", ["CHORD", "ARC", "RADIUS", "TANGENT"]],

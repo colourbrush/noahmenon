@@ -65,6 +65,8 @@ export async function loadSheet({ DECKS, LINKS, PUZZLES, ORACLE }, { validateFen
     if (!fen || !(n >= 1 && n <= 3)) { bad("Puzzles", r._row, "Needs FEN and Mate in (1, 2 or 3)"); continue; }
     const v = validateFen(fen); if (!v.ok) { bad("Puzzles", r._row, "Illegal FEN: " + v.error); continue; }
     if (n <= 2 && !solutions(fen, n).length) { bad("Puzzles", r._row, `No forced mate in ${n}`); continue; }
+    if (n === 2 && solutions(fen, 1).length) { bad("Puzzles", r._row, "There is a mate in 1, so this isn't a mate in 2"); continue; }
+    if (n <= 2 && solutions(fen, n).length > 1) { bad("Puzzles", r._row, "More than one solution: " + solutions(fen, n).join(", ")); continue; }
     pz.push({ name: r.name || "Puzzle", fen, n, hint: r.hint || "" });
   }
   if (pz.length) PUZZLES.splice(0, PUZZLES.length, ...pz); rep.tabs.Puzzles = pz.length;

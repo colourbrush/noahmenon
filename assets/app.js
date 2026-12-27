@@ -1,8 +1,9 @@
 import { Chess, validateFen } from "../vendor/chess.js?v=1";
-import { DECKS, LINKS, PUZZLES, ORACLE, UPDATED } from "./data.js?v=1798246446";
-import { loadSheet, SHEET } from "./sheet.js?v=1798246446";
+import { GAMES, WARMUPS, LINE } from "./games.js?v=1798371940";
+import { DECKS, LINKS, PUZZLES, ORACLE, UPDATED } from "./data.js?v=1798371940";
+import { loadSheet, SHEET } from "./sheet.js?v=1798371940";
 import { labView } from "./lab.js?v=1795457417";
-import { WEEKLY } from "./weekly.js?v=1798246446";
+import { WEEKLY } from "./weekly.js?v=1798371940";
 
 /* ---------- utils ---------- */
 const $ = (s, el = document) => el.querySelector(s);
@@ -154,7 +155,9 @@ function bestDefence(c, n) { // pick the reply that survives longest
   return best;
 }
 
-function Board(el, { fen, onMove, interactive = true, edit = null }) {
+const daily = () => GAMES[dayIndex() % GAMES.length]; // Monday easiest, Sunday hardest
+
+function Board(el, { fen, onMove, interactive = true, edit = null, flip = false }) {
   let game = new Chess(fen), sel = null, last = null;
   const api = {
     get game() { return game; }, set(f) { game = new Chess(f); sel = null; last = null; draw(); },
@@ -162,7 +165,7 @@ function Board(el, { fen, onMove, interactive = true, edit = null }) {
   };
   function draw() {
     el.innerHTML = ""; el.classList.add("board");
-    const flip = false, b = edit ? edit.grid() : game.board();
+    const b = edit ? edit.grid() : game.board();
     const targets = sel && !edit ? game.moves({ square: sel, verbose: true }) : [];
     for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) {
       const rr = flip ? 7 - r : r, ff = flip ? 7 - f : f, sq = "abcdefgh"[ff] + (8 - rr), p = b[rr][ff];
@@ -191,22 +194,32 @@ function Board(el, { fen, onMove, interactive = true, edit = null }) {
 
 /* A self-contained mate-in-N puzzle player */
 function PuzzlePlayer(boardEl, msgEl, pz, onSolved) {
-  let left = pz.n, solving = true;
+  let left = pz.n, solving = true, turn = 0;
   const say = (t, cls = "") => { msgEl.className = "msg " + cls; msgEl.textContent = t; };
   const side = () => (new Chess(pz.fen).turn() === "w" ? "White" : "Black");
   say(`${side()} to move: mate in ${pz.n}.`);
-  const b = Board(boardEl, { fen: pz.fen, onMove: (mv, api) => {
+  const line = pz.line || LINE.get(pz.fen); // proven solution: one winning move at every step
+  const done = () => { solving = false; say("CHECKMATE. Puzzle solved. ", "good"); if (pz.game) msgEl.append(h(`<a href="${pz.game}" target="_blank" rel="noopener">See the real game →</a>`)); onSolved && onSolved(); };
+  const b = Board(boardEl, { fen: pz.fen, flip: new Chess(pz.fen).turn() === "b", onMove: (mv, api) => {
     if (!solving) return;
     const c = api.game;
-    if (c.isCheckmate()) { solving = false; say("CHECKMATE. Puzzle solved.", "good"); onSolved && onSolved(); return; }
+    if (c.isCheckmate()) return done();
+    if (line) {
+      const i = 2 * (pz.n - left);
+      if (mv.from + mv.to === line[i].slice(0, 4)) { left--; say("Strong move. The opponent replies…"); const run = ++turn;
+        setTimeout(() => { if (run !== turn) return; const d = c.move({ from: line[i + 1].slice(0, 2), to: line[i + 1].slice(2, 4), promotion: line[i + 1][4] }); api.lastMove(d); say(`${side()} to move: mate in ${left}.`); }, 450);
+      } else { const run = ++turn; setTimeout(() => { if (run !== turn) return; c.undo(); api.lastMove(null); say("That doesn't force mate in time. Try again.", "bad"); }, 500); }
+      return;
+    }
     if (left > 1 && forcedMate(c, left - 1)) {
       left--; say("Strong move. The opponent replies…");
       setTimeout(() => { const d = bestDefence(c, left); if (!d) return; c.move(d); api.lastMove(d); say(`${side()} to move: mate in ${left}.`); }, 450);
     } else { setTimeout(() => { c.undo(); api.lastMove(null); say("That doesn't force mate. Try again.", "bad"); }, 500); }
   }});
-  return { reset() { left = pz.n; solving = true; b.set(pz.fen); say(`${side()} to move: mate in ${pz.n}.`); },
+  return { reset() { turn++; left = pz.n; solving = true; b.set(pz.fen); say(`${side()} to move: mate in ${pz.n}.`); },
            hint() { say("Hint: " + (pz.hint || "Look for checks, captures and threats.")); },
-           reveal() { const s = solutions(b.game.fen(), left); say(s.length ? "Winning first move: " + s.join(" or ") : "No forced mate from here: reset."); } };
+           reveal() { if (!solving) return; if (b.game.turn() !== new Chess(pz.fen).turn()) return; if (line) { const m = new Chess(b.game.fen()).move({ from: line[2 * (pz.n - left)].slice(0, 2), to: line[2 * (pz.n - left)].slice(2, 4), promotion: "q" }); say(`The only winning move: ${m.san}`); return; }
+             const s = solutions(b.game.fen(), left); say(s.length ? "Winning first move: " + s.join(" or ") : "No forced mate from here: reset."); } };
 }
 
 /* ---------- views ---------- */
@@ -214,7 +227,7 @@ const views = {};
 const app = $("#app");
 
 views[""] = () => {
-  const streak = store.get("streak", { n: 0, last: "" }), pz = PUZZLES[dayIndex() % PUZZLES.length];
+  const streak = store.get("streak", { n: 0, last: "" }), pz = daily();
   const grid = LINKS[dayIndex() % LINKS.length], words = shuffle(grid.flatMap(([, w]) => w), rng(3)).slice(0, 12);
   const sample = shuffle(Object.entries(DECKS).flatMap(([k, d]) => d.q.map((q) => ({ k, q }))), rng(dayIndex() + 11))[0];
   const ticker = "ECONOMICS ✦ PSYCHOLOGY ✦ BIOLOGY ✦ CHESS ✦ GAME THEORY ✦ FOOTBALL ✦ BASKETBALL ✦ CROSS-COUNTRY ✦ ";
@@ -245,9 +258,9 @@ views[""] = () => {
         <p style="color:var(--dim);line-height:1.6;max-width:380px">Five minutes a day beats a three-hour cram. The station gives you a reason to show up.</p></div>
       <div class="steps">
         <div class="step"><div class="d">MON–FRI · 2 MIN</div><h4>Daily Mix</h4><p>Six questions across Econ, Psych, Bio, sport and game theory. Explanations after every answer. Keep the streak alive.</p></div>
-        <div class="step"><div class="d">EVERY DAY · 3 MIN</div><h4>Puzzle of the day</h4><p>A forced mate, checked by the Oracle. Any winning line counts, so think instead of memorising.</p></div>
+        <div class="step"><div class="d">EVERY DAY · 3 MIN</div><h4>Puzzle of the day</h4><p>A forced mate from a real game, with exactly one solution. Monday is gentle. Sunday is not.</p></div>
         <div class="step"><div class="d">CLUB DAY</div><h4>Build the session</h4><p>Make puzzles, drop them into a deck, present them full-screen, or export to PowerPoint in one click.</p></div>
-        <div class="step"><div class="d">SATURDAY</div><h4>New signal drops</h4><p>Fresh questions, puzzles, a new Link-4 grid and Oracle tips land automatically every week.</p></div>
+        <div class="step"><div class="d">SATURDAY</div><h4>New signal drops</h4><p>Fresh questions, a new Link-4 grid and Oracle tips land automatically every week.</p></div>
       </div>
     </section>
 
@@ -462,28 +475,36 @@ views["links"] = () => {
 /* Chess Lab */
 views["chess"] = (sub, q) => {
   const mode = sub || "daily";
-  const v = h(`<div class="view"><h2 class="title">Chess Lab</h2><div class="sub">// The Oracle checks every move. Any line that forces mate counts.</div>
+  const v = h(`<div class="view"><h2 class="title">Chess Lab</h2><div class="sub">// Real games, one solution each. Harder every day from Monday to Sunday.</div>
     <div class="tabs"><a class="chip ${mode === "daily" ? "on" : ""}" href="#/chess">Puzzle of the day</a><a class="chip ${mode === "all" ? "on" : ""}" href="#/chess/all">All puzzles</a><a class="chip ${mode === "build" ? "on" : ""}" href="#/chess/build">Puzzle builder</a></div>
     <div id="cl"></div></div>`);
   app.replaceChildren(v); const cl = $("#cl", v);
   if (mode === "build") return builder(cl, q);
   const mine = store.get("mypuzzles", []);
-  const list = [...PUZZLES, ...mine];
-  let cur = q.get("fen") ? { name: "Shared puzzle", fen: q.get("fen"), n: +q.get("n") || 1, hint: "" } : (mode === "daily" ? PUZZLES[dayIndex() % PUZZLES.length] : list[0]);
+  const LEVELS = { warm: ["Warm-up", WARMUPS], solid: ["1400+", GAMES.filter((p) => p.r < 1600)], hard: ["1600+", GAMES.filter((p) => p.r >= 1600 && p.r < 1900)], brutal: ["1900+", GAMES.filter((p) => p.r >= 1900)], club: ["Patterns & mine", [...PUZZLES, ...mine]] };
+  let level = store.get("chesslevel", "solid"); if (!LEVELS[level]) level = "solid";
+  let list = LEVELS[level][1];
+  let cur = q.get("fen") ? { name: "Shared puzzle", fen: q.get("fen"), n: +q.get("n") || 1, hint: "" } : (mode === "daily" ? daily() : list[0]);
   const lay = h(`<div class="grid g2"><div><div id="bd"></div><div class="msg" id="pm"></div></div>
     <div class="panel">${corners}<h3 id="pn"></h3><p id="ph" class="label"></p>
       <div class="row" style="margin:12px 0"><button class="btn" id="hint">Hint</button><button class="btn" id="rev">Oracle: reveal</button><button class="btn ghost" id="rst">Reset</button><button class="btn ghost" id="add">+ Club Deck</button></div>
-      <div id="plist" class="slides-list"></div></div></div>`);
+      ${mode === "all" ? '<div class="row" id="lv" style="margin-bottom:10px"></div>' : ""}<div id="plist" class="slides-list"></div></div></div>`);
   cl.append(lay);
   let player;
   function load(pz) {
-    cur = pz; $("#pn").textContent = pz.name; $("#ph").textContent = `mate in ${pz.n}`;
-    player = PuzzlePlayer($("#bd"), $("#pm"), pz, () => { mission("puzzle"); if (pz === PUZZLES[dayIndex() % PUZZLES.length]) { const s = store.get("solved", {}); s[tokyoDate()] = 1; store.set("solved", s); } });
+    cur = pz; $("#pn").textContent = pz.name; $("#ph").textContent = `mate in ${pz.n}${pz.r ? ` · rated ${pz.r} · from a real game` : ""}`;
+    player = PuzzlePlayer($("#bd"), $("#pm"), pz, () => { mission("puzzle"); const dn = store.get("solvedpz", {}); dn[pz.fen] = 1; store.set("solvedpz", dn); if (mode === "all") rows(); if (pz === daily()) { const s = store.get("solved", {}); s[tokyoDate()] = 1; store.set("solved", s); } });
   }
   $("#hint").onclick = () => player.hint(); $("#rev").onclick = () => player.reveal(); $("#rst").onclick = () => player.reset();
   $("#add").onclick = () => { addSlide({ type: "board", title: cur.name, text: cur.hint || "", fen: cur.fen, n: cur.n }); $("#pm").className = "msg good"; $("#pm").textContent = "Added to Club Deck."; };
   const pl = $("#plist");
-  if (mode === "all") list.forEach((p, i) => { const it = h(`<div class="slide-item"><span>${esc(p.name)}</span><span class="label">m${p.n}${i >= PUZZLES.length ? " · mine" : ""}</span></div>`); it.onclick = () => load(p); pl.append(it); });
+  function rows() {
+    const dn = store.get("solvedpz", {}), top = pl.scrollTop; pl.innerHTML = "";
+    list.forEach((p) => { const it = h(`<div class="slide-item ${p === cur ? "on" : ""}"><span>${dn[p.fen] ? "✓ " : ""}${esc(p.name)}</span><span class="label" style="flex:none">${p.r ? p.r + " · " : ""}mate in ${p.n}</span></div>`); it.onclick = () => { load(p); rows(); }; pl.append(it); });
+    pl.scrollTop = top;
+    $("#lv").replaceChildren(...Object.entries(LEVELS).map(([k, [nm, l]]) => { const b = h(`<button class="chip ${k === level ? "on" : ""}">${nm} (${l.length})</button>`); b.onclick = () => { level = k; store.set("chesslevel", k); list = l; pl.scrollTop = 0; if (l.length) load(l[0]); rows(); }; return b; }));
+  }
+  if (mode === "all") rows();
   load(cur);
 };
 
@@ -644,7 +665,7 @@ async function exportPptx(slides) {
       if (s.n) lines.push({ text: `${turn} to move · mate in ${s.n}`, options: { color: CY, fontFace: F, fontSize: 22, bold: true, breakLine: true } });
       if (s.text) lines.push({ text: s.text, options: { color: TX, fontSize: 22, breakLine: true } });
       if (lines.length) sl.addText(lines, { x: 6.9, y: 1.4, w: 5.8, h: 3, valign: "top", paraSpaceAfter: 12 });
-      if (s.n) { const sol = solutions(s.fen, s.n); sl.addNotes(`Solution: ${sol.join(" or ") || "no forced mate found"}`); }
+      if (s.n) { const ln = LINE.get(s.fen); const sol = ln ? [ln.reduce((a, u) => { a.c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); return a; }, { c: new Chess(s.fen) }).c.history().join(" ")] : solutions(s.fen, s.n); sl.addNotes(`Solution: ${sol.join(" or ") || "no forced mate found"}`); }
     }
   }
   await pptx.writeFile({ fileName: (slides[0]?.title || "chess-club").replace(/[^\w\- ]+/g, "").trim().replace(/\s+/g, "-") + ".pptx" });
