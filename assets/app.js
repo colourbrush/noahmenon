@@ -1,10 +1,11 @@
 import { Chess, validateFen } from "../vendor/chess.js?v=1";
-import { GAMES, WARMUPS, LINE } from "./games.js?v=1798372950";
-import { DECKS, LINKS, PUZZLES, ORACLE, UPDATED } from "./data.js?v=1798372950";
-import { loadSheet, SHEET } from "./sheet.js?v=1798372950";
+import { GAMES, WARMUPS, LINE } from "./games.js?v=1798377751";
+import { DECKS, LINKS, PUZZLES, ORACLE, UPDATED } from "./data.js?v=1798377751";
+import { loadSheet, SHEET } from "./sheet.js?v=1798377751";
 import { labView } from "./lab.js?v=1795457417";
-import { WEEKLY } from "./weekly.js?v=1798372950";
-import { countPlay, mountVotes } from "./votes.js?v=1798372950";
+import { WEEKLY } from "./weekly.js?v=1798377751";
+import { countPlay, mountVotes } from "./votes.js?v=1798377751";
+import { pieceSvg, drawPiece, BOARD } from "./pieces.js?v=1798377751";
 
 /* ---------- utils ---------- */
 const $ = (s, el = document) => el.querySelector(s);
@@ -138,7 +139,6 @@ function typeOut(el, text, speed = 18) { el.innerHTML = ""; let i = 0; const spa
   const tick = () => { if (!el.isConnected) return; span.textContent = text.slice(0, ++i); if (i < text.length) setTimeout(tick, speed); }; tick(); }
 
 /* ---------- chess core ---------- */
-const GLYPH = { k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" };
 function forcedMate(c, n) { // side to move gets mated within n attacker moves
   if (c.isCheckmate()) return true;
   if (n === 0 || c.isGameOver()) return false;
@@ -174,7 +174,7 @@ function Board(el, { fen, onMove, interactive = true, edit = null, flip = false 
       if (sq === sel) d.classList.add("sel");
       if (last && (sq === last.from || sq === last.to)) d.classList.add("last");
       const t = targets.find((m) => m.to === sq); if (t) { d.classList.add("tgt"); if (t.captured) d.classList.add("cap"); }
-      if (p) d.append(h(`<span class="pc ${p.color}">${GLYPH[p.type]}&#xFE0E;</span>`));
+      if (p) d.append(h(pieceSvg(p.color, p.type)));
       if (rr === 7) d.append(h(`<span class="coord f">${"abcdefgh"[ff]}</span>`));
       if (ff === 0) d.append(h(`<span class="coord r">${8 - rr}</span>`));
       d.onclick = () => click(sq); el.append(d);
@@ -532,7 +532,7 @@ function builder(cl, q) {
   const bd = Board($("#bb"), { fen: "4k3/8/8/8/8/8/8/4K3 w - - 0 1", edit: editApi });
   const pal = $("#pal");
   const tools = [..."kqrbnp"].map((t) => ({ color: "w", type: t })).concat([{ type: "x" }], [..."kqrbnp"].map((t) => ({ color: "b", type: t })), [{ type: "x" }]);
-  tools.forEach((t) => { const b = h(`<button title="${t.type === "x" ? "eraser" : t.color + t.type}">${t.type === "x" ? '<span style="font-family:var(--mono);color:var(--dim)">✕</span>' : `<span class="pc ${t.color}">${GLYPH[t.type]}&#xFE0E;</span>`}</button>`);
+  tools.forEach((t) => { const b = h(`<button title="${t.type === "x" ? "eraser" : t.color + t.type}">${t.type === "x" ? '<span style="font-family:var(--mono);color:#15161a">✕</span>' : pieceSvg(t.color, t.type)}</button>`);
     b.onclick = () => { tool = t; pal.querySelectorAll("button").forEach((x) => x.classList.remove("on")); b.classList.add("on"); }; pal.append(b); });
   pal.firstElementChild.classList.add("on");
   let verified = null;
@@ -633,14 +633,11 @@ function loadScript(src) { return new Promise((res, rej) => { if (window.PptxGen
 function boardPng(fen, px = 800) {
   const cv = document.createElement("canvas"); cv.width = cv.height = px; const x = cv.getContext("2d"), s = px / 8, b = new Chess(fen).board();
   for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) {
-    x.fillStyle = (r + f) % 2 ? "#0d1d26" : "#1b3b45"; x.fillRect(f * s, r * s, s, s);
+    x.fillStyle = (r + f) % 2 ? BOARD.dark : BOARD.light; x.fillRect(f * s, r * s, s, s);
     const p = b[r][f]; if (!p) continue;
-    x.font = `${s * 0.78}px "Segoe UI Symbol","Noto Sans Symbols2","DejaVu Sans",serif`; x.textAlign = "center"; x.textBaseline = "middle";
-    x.lineWidth = s * 0.05; x.strokeStyle = p.color === "w" ? "#06281f" : "#b48cff"; x.fillStyle = p.color === "w" ? "#f2fffb" : "#0a0f14";
-    x.shadowColor = p.color === "w" ? "rgba(56,248,200,.7)" : "rgba(180,140,255,.8)"; x.shadowBlur = s * 0.15;
-    x.fillText(GLYPH[p.type] + "\uFE0E", f * s + s / 2, r * s + s * 0.54); x.shadowBlur = 0; x.strokeText(GLYPH[p.type] + "\uFE0E", f * s + s / 2, r * s + s * 0.54);
+    drawPiece(x, p.color, p.type, f * s + s * 0.06, r * s + s * 0.06, s * 0.88);
   }
-  x.fillStyle = "#7aa59a"; x.font = `${s * 0.16}px monospace`; x.textAlign = "left"; x.textBaseline = "top";
+  x.fillStyle = "#15161a"; x.font = `${s * 0.16}px monospace`; x.textAlign = "left"; x.textBaseline = "top";
   for (let i = 0; i < 8; i++) { x.fillText("abcdefgh"[i], i * s + s * 0.82, 7 * s + s * 0.8); x.fillText(String(8 - i), s * 0.05, i * s + s * 0.04); }
   return cv.toDataURL("image/png");
 }
