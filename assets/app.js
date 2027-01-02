@@ -1,11 +1,11 @@
 import { Chess, validateFen } from "../vendor/chess.js?v=1";
-import { GAMES, WARMUPS, LINE } from "./games.js?v=1798377751";
-import { DECKS, LINKS, PUZZLES, ORACLE, UPDATED } from "./data.js?v=1798377751";
-import { loadSheet, SHEET } from "./sheet.js?v=1798377751";
+import { GAMES, WARMUPS, LINE } from "./games.js?v=1798850890";
+import { DECKS, LINKS, PUZZLES, ORACLE, UPDATED } from "./data.js?v=1798850890";
+import { loadSheet, SHEET } from "./sheet.js?v=1798850890";
 import { labView } from "./lab.js?v=1795457417";
-import { WEEKLY } from "./weekly.js?v=1798377751";
-import { countPlay, mountVotes } from "./votes.js?v=1798377751";
-import { pieceSvg, drawPiece, BOARD } from "./pieces.js?v=1798377751";
+import { WEEKLY } from "./weekly.js?v=1798850890";
+import { countPlay, mountVotes } from "./votes.js?v=1798850890";
+import { pieceSvg, drawPiece, BOARD } from "./pieces.js?v=1798850890";
 
 /* ---------- utils ---------- */
 const $ = (s, el = document) => el.querySelector(s);

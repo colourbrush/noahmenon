@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Christmas Miracle Problem · The Saturday Problem, Week 3 | noahmenon.com</title>
-<meta name="description" content="Week 3 of The Saturday Problem: on Christmas Day, England's A&amp;E departments suddenly get much quieter. Where did the patients go, should hospitals plan around it, and were those visits ever needed? Maths, statistics, economics, psychology, biology and management. Solution next week.">
+<meta name="description" content="Week 3 of The Saturday Problem: on Christmas Day, England's A&amp;E departments suddenly get much quieter. Where did the patients go, should hospitals plan around it, and were those visits ever needed? Maths, statistics, economics, psychology, biology and management. Full worked solution included.">
 <link rel="canonical" href="https://noahmenon.com/problems/week-03/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://noahmenon.com/problems/week-03/">
 <meta property="og:title" content="The Christmas Miracle Problem · The Saturday Problem, Week 3">
-<meta property="og:description" content="A new study finds A&amp;E visits plunge on Christmas Day. One big question about hospitals, holidays and human choices, three parts, solution next week.">
+<meta property="og:description" content="A new study finds A&amp;E visits plunge on Christmas Day. One big question about hospitals, holidays and human choices, three parts, with the full worked solution.">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The Christmas Miracle Problem","url":"https://noahmenon.com/problems/week-03/","datePublished":"2026-12-26","learningResourceType":"Problem set","educationalLevel":"Upper secondary (IB Diploma)","teaches":["Percentages and baselines","Interpreting statistics","Demand","Human physiology","Research methods","Planning and resource allocation","Evaluating claims"],"isAccessibleForFree":true,"inLanguage":"en","isPartOf":{"@type":"CreativeWorkSeries","name":"The Saturday Problem","url":"https://noahmenon.com/problems/"},"publisher":{"@type":"Organization","name":"Urban Hashi"}}</script>
 <meta name="theme-color" content="#03050a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0b'/%3E%3Cpolygon points='16,3 28,10 28,22 16,29 4,22 4,10' fill='none' stroke='%23c8ff4d' stroke-width='2'/%3E%3Cpath d='M11 21V11l10 10V11' fill='none' stroke='%23ecebe6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono&family=Silkscreen&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=1798377751">
-<link rel="stylesheet" href="/assets/problems.css?v=1798377751">
+<link rel="stylesheet" href="/assets/style.css?v=1798850890">
+<link rel="stylesheet" href="/assets/problems.css?v=1798850890">
 </head>
 <body>
 <canvas id="bg"></canvas><div class="scan"></div><div class="vignette"></div>
@@ -119,11 +119,60 @@
     <div><p style="margin:0">Every percentage in this story hides a "compared with what?". Before you calculate anything, write down the baseline: expected visits, normal patients, normal minutes, normal deaths.</p></div>
   </details>
 
-  <div class="next reveal">
-    <div class="kicker">Solution next week</div>
-    <div class="big" style="margin-top:10px">Answers on Saturday 2 January 2027.</div>
-    <p style="color:var(--dim);margin:12px 0 0">The answer to the Big Question first, then each subject's part worked step by step, then the lesson.</p>
-  </div>
+  <section class="panel sol reveal" id="solution">
+    <div class="kicker">Solution · published 2 Jan 2027</div>
+    <h2>The answer to the Big Question</h2>
+    <p class="verdict">Some of those visits were flexible, but the evidence doesn't show they were never needed. The people who stayed home were mostly the non-urgent walk-ins; ambulances and the sickest patients kept coming. And "no rise in deaths" is far too blunt to spot a handful of harms. Hospitals should plan for the dip, but only a small one: with our numbers the doctors' work falls about 15%, not 25%, and the staff saved belong on the busy days just after Christmas.</p>
+    <div class="update"><b>Since the problem was set.</b> NHS England's figures for Christmas 2026 aren't out yet. Last winter shows why the days after matter: in the week after Christmas 2025, hospital bed occupancy in England jumped from <span class="num">87.2%</span> to <span class="num">92.2%</span>, and almost one in eight ambulance patients waited more than an hour to get into an emergency department, up from one in 28 the week before.<a class="src" href="#s3">[3]</a> Flu was already putting pressure on hospitals this December: in mid-December about <span class="num">5,699</span> flu patients were in English hospital beds each day.<a class="src" href="#s4">[4]</a> The study's own authors say their findings don't show the missing visits were unnecessary, or that putting off care was safe. Serious emergencies should still go to A&amp;E or call 999.<a class="src" href="#s1">[1]</a></div>
+
+    <h3 class="sh"><span class="qn">01</span>How many patients stayed home, and why?</h3>
+    <p>About <span class="num">11,900</span> visits went missing, not the 8,900 you get by taking 25% of 35,618. The "about 40%" compares Christmas with a normal Wednesday; the 25% removes winter trends and differences in who attends, so it measures the effect of Christmas itself. A planner estimating the effect of the holiday should trust the 25%. The pattern shows who stayed home: people with a choice. Christmas raised the cost of going (your time, your family, the day itself), and non-urgent visits responded strongly while the most urgent didn't respond at all.</p>
+    <div class="steps">
+      <div class="sstep" data-subj="maths"><span class="s maths">Maths</span><span class="ib">Maths AA/AI Topic 1 Number and algebra: reverse percentages</span>
+        <p>"25% fewer" means 35,618 is <span class="num">75%</span> of the expected number <i>E</i>:<br><span class="num">0.75<i>E</i> = 35,618</span>, so <span class="num"><i>E</i> = 35,618 ÷ 0.75 ≈ 47,491</span>.<br>Missing: <span class="num">47,491 − 35,618 ≈ 11,873</span>, about 11,900.<br>The tempting shortcut, <span class="num">0.25 × 35,618 ≈ 8,905</span>, takes 25% of the wrong number. The 25% is of the <i>expected</i> visits, not the actual ones.</p></div>
+      <div class="sstep" data-subj="maths"><span class="s maths">Maths</span><span class="ib">Maths AA/AI Topic 4 Statistics and probability: mean, choosing a baseline</span>
+        <p>1 October 2024 to 28 February 2025 is <span class="num">31 + 30 + 31 + 31 + 28 = 151</span> days.<br>Mean: <span class="num">8,723,240 ÷ 151 ≈ 57,770</span> attendances a day.<br>Christmas Day: <span class="num">1 − 35,618 ÷ 57,770 ≈ 0.383</span>, about <span class="num">38%</span> below average.<br>Three baselines, three answers. Christmas 2024 was a Wednesday, and "40% below a usual Wednesday" implies a usual Wednesday of about <span class="num">35,618 ÷ 0.6 ≈ 59,400</span>. The adjusted 25% also allows for the time of winter and for who attends, so it strips out things that would have lowered visits anyway. That's why it is the smallest, and the fairest measure of what Christmas itself did.</p></div>
+      <div class="sstep" data-subj="econ"><span class="s econ">Economics</span><span class="ib">Economics Unit 1 (opportunity cost) · 2.1 Demand · builds on 2.5 Price elasticity of demand</span>
+        <p>A free visit still has a price: the <b>opportunity cost</b> of what you give up. On 25 December that means Christmas dinner and hours with family, so the "price" of a visit jumps. The response tells you how <b>price elastic</b> each group's demand is: non-urgent <span class="num">−45%</span>, standard <span class="num">−36%</span>, urgent <span class="num">−8%</span>, most urgent no clear change. Non-urgent demand is relatively elastic, so those visits involve real choice. Demand from the sickest is almost perfectly inelastic: a heart attack doesn't wait for Boxing Day. Walk-ins fell about 38% while ambulance arrivals didn't change, which tells the same story. (We can't calculate an exact PED, since this "price" isn't money; that step goes beyond the syllabus, but it uses the idea behind 2.5.)</p></div>
+      <div class="sstep" data-subj="psych"><span class="s psych">Psychology</span><span class="ib">Psychology: Sociocultural approach (social influence) · concepts: Responsibility, Bias</span>
+        <p>The authors call it <b>informal social triage</b>: symptoms get talked over at the table and the decision is shared. <b>How it helps:</b> a relative who's a nurse, or who had the same thing last year, can reassure you or point you to a pharmacy or NHS 111, and the decision isn't made alone in a panic. <b>How it goes wrong:</b> <b>conformity</b> and not wanting to "spoil Christmas" can push someone to play down a serious symptom, such as the signs of a stroke. When everyone shares the decision, no one feels fully responsible for it. A group can also be confidently wrong.</p></div>
+    </div>
+
+    <h3 class="sh"><span class="qn">02</span>Send a quarter of the doctors home?</h3>
+    <p>No. Patients fall about <span class="num">25%</span>, but the doctors' work falls only about <span class="num">15%</span>, because the people who stayed home were the quickest to treat. With a quarter of the doctors gone, the department would be about <span class="num">1,300</span> doctor-minutes short (about <span class="num">22</span> doctor-hours), and the shortfall would land on the sickest patients. A better plan: trim Christmas Day by at most about 10–15%, keep extra senior cover for the serious cases, and move the time saved to 27–28 December, when visits bounce back and beds fill up.</p>
+    <div class="steps">
+      <div class="sstep" data-subj="maths"><span class="s maths">Maths</span><span class="ib">Maths AA/AI Topic 1 Number and algebra: percentage change, weighted totals</span>
+        <p>Christmas Day patients: non-urgent <span class="num">30 × 0.55 = 16.5</span>, standard <span class="num">90 × 0.64 = 57.6</span>, urgent <span class="num">60 × 0.92 = 55.2</span>, most urgent <span class="num">20</span>. Total <span class="num">149.3</span>, a fall of <span class="num">50.7 ÷ 200 ≈ 25.3%</span>.<br>Normal doctor-minutes: <span class="num">30×20 + 90×40 + 60×90 + 20×180 = 600 + 3,600 + 5,400 + 3,600 = 13,200</span>.<br>Christmas: <span class="num">16.5×20 + 57.6×40 + 55.2×90 + 20×180 = 330 + 2,304 + 4,968 + 3,600 = 11,202</span>.<br>Fall: <span class="num">1 − 11,202 ÷ 13,200 ≈ 15.1%</span>.<br>75% of the doctors gives <span class="num">0.75 × 13,200 = 9,900</span> minutes: short by <span class="num">11,202 − 9,900 = 1,302</span> minutes, about <span class="num">21.7</span> hours.<br>The percentages differ because the patients who vanished needed the least time each. Counting heads treats a 20-minute visit and a 180-minute one as equal; the workload doesn't.</p></div>
+      <div class="sstep" data-subj="bio"><span class="s bio">Biology</span><span class="ib">Biology B3.2 Transport (B3.2.6 causes and consequences of occlusion of the coronary arteries) · C1.2 Cell respiration</span>
+        <p>In a heart attack a clot blocks a <b>coronary artery</b>, so the heart muscle beyond it gets no oxygen. Without oxygen, cells can't carry out <b>aerobic respiration</b>; anaerobic respiration releases far less ATP, and the cells soon begin to die. Heart muscle cells can barely be replaced, so dead tissue becomes scar tissue and the heart pumps less well for life. A stroke does the same to brain cells. That's why doctors say "time is muscle" and "time is brain": every hour of delay means more cells lost, and those patients are exactly the ones who still come on Christmas Day.</p></div>
+      <div class="sstep" data-subj="mgmt"><span class="s mgmt">Management</span><span class="ib">Rota design goes beyond the IB syllabus; it builds on Economics Unit 1 (scarcity, choice and opportunity cost)</span>
+        <p>A good answer covers three things. <b>Capacity:</b> staff 25 December at about 85–90% of normal doctor time, and 27–28 December at normal or above. <b>Fairness:</b> make the rules clear before anyone asks: whoever worked Christmas Day last year gets first choice of days off this year, then volunteers, then swaps, and everyone who works the 25th gets extra pay or a day off in lieu. Ask staff rather than announcing it. <b>Plan B:</b> a named on-call list and agreed extra shifts for 27 December to 2 January, triggered by a clear signal (for example, the department full for a set number of hours), so nobody has to improvise in a crisis.</p></div>
+    </div>
+
+    <h3 class="sh"><span class="qn">03</span>Claim check: "they were never needed"</h3>
+    <p>The evidence doesn't support "never needed". With our assumptions, the missing visits would cause about <span class="num">6</span> deaths. England has about <span class="num">31,500</span> deaths in three weeks of winter, and normal chance variation between two three-week totals is around <span class="num">650</span>, so a comparison of totals could never spot 6. "No rise in deaths" is consistent with no harm, and it is also consistent with some harm. And the study can't tell whether the people who stayed home recovered, came later or were treated elsewhere. A fee would cut non-urgent visits the most, but patients can't judge their own urgency reliably: it would deter some people who really need care, and hit those on low incomes hardest.</p>
+    <div class="steps">
+      <div class="sstep" data-subj="maths"><span class="s maths">Maths</span><span class="ib">Maths AA/AI Topic 4 Statistics and probability: variation and sample size (the square-root rule goes slightly beyond SL, but builds on variance)</span>
+        <p>Deaths from missed visits: <span class="num">11,873 ÷ 2,000 ≈ 5.9</span>, about 6.<br>Three weeks of winter deaths: <span class="num">1,500 × 21 = 31,500</span>. Six is about <span class="num">0.02%</span> of that.<br>If each day's total wobbles by about 100 independently, a three-week total wobbles by about <span class="num">100 × √21 ≈ 460</span>, and the <i>difference</i> between two three-week totals by about <span class="num">100 × √42 ≈ 650</span>. Even averaging 12 winters only brings that down to about <span class="num">650 ÷ √12 ≈ 190</span>.<br>A signal of 6 buried in noise of 190–650 is invisible. Intuition says "no extra deaths means no harm"; the maths says this test couldn't have seen the harm if it were there. The authors call death "a blunt measure".<a class="src" href="#s1">[1]</a></p></div>
+      <div class="sstep" data-subj="psych"><span class="s psych">Psychology</span><span class="ib">Psychology: Research methodology (observational studies, natural experiments) · concepts: Causality, Measurement</span>
+        <p>Christmas acts as a <b>natural experiment</b>, but nobody was randomly assigned to stay home, so the study shows a correlation with the holiday, not what happened to each person. It can't tell whether the non-attenders got better, went to a GP, pharmacy or NHS 111, or came back later sicker, and it covers one Christmas only. To find out: link health records so you can follow the same people through the next few weeks (later visits, admissions, deaths); survey or interview people who thought about going and didn't; and repeat the analysis over several Christmases to check it <b>replicates</b>.</p></div>
+      <div class="sstep" data-subj="econ"><span class="s econ">Economics</span><span class="ib">Economics 2.5 Price elasticity of demand · 2.10 Asymmetric information (HL) · 2.12 The market's inability to achieve equity (HL)</span>
+        <p>Christmas suggests non-urgent demand is the most <b>price elastic</b>, so a fee would cut those visits most. But the urgency category is given by staff <i>after</i> you arrive; before that, patients can't tell a bad chest infection from pneumonia. That's <b>asymmetric information</b>: the patient knows less than the doctor, so a fee deters people who are <i>unsure</i>, and some of them are seriously ill. A flat fee also takes a bigger share of a poor family's income than a rich one's (<b>regressive</b>), so it is an <b>equity</b> problem. A fairer way to use the Christmas finding is the authors' own suggestion: make good alternatives (NHS 111, urgent treatment centres, GP appointments) easy enough that people don't feel A&amp;E is their only option.<a class="src" href="#s1">[1]</a></p></div>
+    </div>
+
+    <p class="principle">Before trusting a percentage, ask "of what?"; and before trusting "no effect", ask whether the test could have seen one.</p>
+    <div class="lesson"><span class="kick2" style="margin-top:0">The lesson</span>"A quarter fewer patients" sounds like a quarter less work, until you weigh each visit by what it needs. The good plan wasn't the bold cut: it was a modest trim, a fair rota agreed in advance, and a named plan B for the flu week that usually follows. Make that plan while things are calm, because nobody designs a fair rota in a crisis. And when a headline says "nobody was harmed", check whether anyone could have noticed. Meanwhile, on 25 December the departments were open and fully staffed, with doctors, nurses and porters giving up their own Christmas for the patients who couldn't wait. If you ate Christmas dinner at home this year, some of them made that possible.</div>
+
+    <span class="kick2">Where this is in your IB course</span>
+    <ul class="iblist">
+      <li>Maths AA/AI Topic 1 Number and algebra: reverse percentages, percentage change, weighted totals</li>
+      <li>Maths AA/AI Topic 4 Statistics and probability: mean, baselines, variation (the √n rule goes a little beyond SL)</li>
+      <li>Economics Unit 1 Introduction to economics (scarcity, opportunity cost); 2.1 Demand; 2.5 Price elasticity of demand; 2.10 Asymmetric information (HL); 2.12 The market's inability to achieve equity (HL)</li>
+      <li>Biology B3.2 Transport (B3.2.6 occlusion of the coronary arteries); C1.2 Cell respiration</li>
+      <li>Psychology: Sociocultural approach (social influence, conformity); Research methodology (natural experiments, causality, replication); concepts: Bias, Causality, Measurement, Responsibility</li>
+    </ul>
+  </section>
+
 
   <div class="vote reveal" data-vote="problem" style="margin:0 0 18px"></div>
 
@@ -132,6 +181,8 @@
     <ol>
       <li id="s1">University of Oxford, <a href="https://www.ox.ac.uk/news/2026-12-16-ae-visits-fall-by-a-quarter-on-christmas-day-but-the-sickest-patients-still-come" rel="noopener">A&amp;E visits fall by a quarter on Christmas Day, but the sickest patients still come</a>, 16 Dec 2026. English. On the study "A Christmas miracle? Estimating discretionary attendances at emergency departments in England", <i>Emergency Medicine Journal</i>.</li>
       <li id="s2">BMJ Group, <a href="https://bmjgroup.com/emergency-department-attendances-in-england-plunge-by-25-on-christmas-day/" rel="noopener">Emergency department attendances in England plunge by 25% on Christmas Day</a> (press release), 15 Dec 2026. English.</li>
+      <li id="s3">Royal College of Emergency Medicine, <a href="https://rcem.ac.uk/?p=37083" rel="noopener">Emergency Departments rammed as winter pressures skyrocket after Christmas dip</a>, 8 Jan 2026. English.</li>
+      <li id="s4">ITV News, <a href="https://www.itv.com/news/2026-12-17/flu-warning-ahead-of-christmas-gatherings-as-virus-continues-to-circulate" rel="noopener">Flu warning ahead of Christmas gatherings as virus continues to circulate</a>, 17 Dec 2026. English.</li>
     </ol>
   </section>
 
@@ -143,8 +194,8 @@
 </main>
 <nav class="tabbar" aria-label="Main"><a href="/#/"><b>⌂</b>Hub</a><a href="/#/arcade"><b>◈</b>Quiz</a><a href="/#/links"><b>▦</b>Link-4</a><a href="/#/chess"><b>♞&#xFE0E;</b>Chess</a><a href="/problems/" class="on"><b>∑</b>Problems</a></nav>
 <footer><span>SIGNAL STATION · THE SATURDAY PROBLEM · WEEK 03</span><span>BUILT BY URBAN HASHI</span></footer>
-<script src="/assets/problems.js?v=1798377751" defer></script>
-<script type="module">import { mountVotes } from "/assets/votes.js?v=1798377751"; mountVotes();</script>
+<script src="/assets/problems.js?v=1798850890" defer></script>
+<script type="module">import { mountVotes } from "/assets/votes.js?v=1798850890"; mountVotes();</script>
 <!-- Cloudflare Web Analytics (cookie-free) --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "09590168a1494da7a6fb160228a2583c"}'></script>
 </body>
 </html>
